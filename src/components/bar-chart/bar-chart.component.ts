@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { CardComponent } from '../card'
 
 const SERIES = { primary: 'bg-data-1', secondary: 'bg-data-2' }
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: true })
 
 @Component({
   selector: 'robur-bar-chart',

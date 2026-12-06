@@ -1,6 +1,7 @@
 // Revisa un trozo de interfaz (una plantilla o un componente de Angular) contra el sistema. No ejecuta el código: lo lee.
 // Lo usan el MCP (validate_code), la comprobación de uso (check-usage) y los evals.
 // `data` es el contenido de mcp/data.json.
+import { numberFormatIssues } from './numbers.mjs'
 
 const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Chip o Tabs', textarea: 'Input', dialog: 'Sheet' }
 const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke)-(.+)$/
@@ -55,6 +56,9 @@ export function validate(code, data, { level = 'screen' } = {}) {
   }
   // [class.bg-action]="condición": la clase va en el nombre del atributo.
   for (const m of code.matchAll(/\[class\.([\w:/-]+)\]/g)) checkClass(m[1], m.index)
+
+  // 3. Cifras con formato español. También en los componentes: un gráfico enseña cifras.
+  for (const { message, index } of numberFormatIssues(code)) add('number-format', 'error', message, index)
   if (level === 'component') return issues
 
   // De un componente .ts, lo que sigue solo mira la plantilla: en la clase, `input<Tipo>()` parece una etiqueta.
@@ -67,12 +71,12 @@ export function validate(code, data, { level = 'screen' } = {}) {
   for (const { text: template, offset } of parts) {
     const at = (index) => index + offset
 
-    // 3. Controles dibujados a mano.
+    // 4. Controles dibujados a mano.
     for (const m of template.matchAll(/<(button|input|select|textarea|dialog)[\s>/]/g)) {
       add('no-raw-control', 'error', `<${m[1]}> dibujado a mano: usa ${RAW[m[1]]} (<${tagOf(RAW[m[1]].split(' ')[0])}>).`, at(m.index))
     }
 
-    // 4. Piezas, props y salidas que no existen.
+    // 5. Piezas, props y salidas que no existen.
     for (const m of template.matchAll(/<([a-z][a-z0-9]*(?:-[a-z0-9]+)+)((?:\s+[\w.:\-#*@()[\]]+(?:=(?:"[^"]*"|'[^']*'))?)*)\s*\/?>/g)) {
       const piece = byTag[m[1]]
       if (!piece) {
@@ -116,7 +120,7 @@ export function validate(code, data, { level = 'screen' } = {}) {
       }
     }
 
-    // 6. Textos: Robur registra, no juzga.
+    // 7. Textos: Robur registra, no juzga.
     for (const m of template.matchAll(/>([^<>{}]+)</g)) {
       const found = BLAME.exec(m[1])
       if (found) add('neutral-copy', 'warning', `Texto "${m[1].trim()}": "${found[0]}" suena a meta, a fallo o a exclamación. Robur registra, no juzga.`, at(m.index))
@@ -127,7 +131,7 @@ export function validate(code, data, { level = 'screen' } = {}) {
     }
   }
 
-  // 5. Reglas de composición que se pueden contar.
+  // 6. Reglas de composición que se pueden contar.
   const tags = (name) => [...all.matchAll(new RegExp(`<${tagOf(name)}(?![\\w-])([^>]*)>`, 'g'))].map((m) => m[1])
   const primaries = tags('Button').filter((a) => !/variant\]?=/.test(a) || /variant\]?=["']'?primary/.test(a)).length
   if (primaries > 1) add('one-primary', 'warning', `Hay ${primaries} botones primary. La regla es uno por pantalla.`)

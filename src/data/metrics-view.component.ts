@@ -110,6 +110,6 @@ export class MetricsViewComponent {
   protected readonly app = metrics.app as App
 
   protected number(value: number | null | undefined) {
-    return value === null || value === undefined ? '—' : value.toLocaleString('es-ES')
+    return value === null || value === undefined ? '—' : value.toLocaleString('es-ES', { useGrouping: true })
   }
 }

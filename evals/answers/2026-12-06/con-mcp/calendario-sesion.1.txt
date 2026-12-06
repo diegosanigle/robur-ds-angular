@@ -1,0 +1,18 @@
+Falta una pieza: el sistema no tiene un calendario ni un selector de fecha (DatePicker/Calendar).
+
+Qué hay y por qué no sirve:
+- WeekStrip solo muestra la semana en curso y su contrato dice que no se use para semanas pasadas.
+- HeatmapYear / HeatmapCell son una vista anual por semana ISO, no sirven para elegir un día.
+- Input con type="date" abriría el selector nativo del navegador. Eso es un control sin estilo ni contrato del sistema, y hacerlo a mano o con una rejilla propia de días rompe la regla de no dibujar lo que no existe.
+
+Propuesta: añadir un componente DatePicker (<robur-date-picker>) al Design System, con su contrato:
+- Props: label (obligatorio), value, max (por defecto, hoy, para que solo se puedan elegir días pasados), min, hint, error.
+- Salida: (change) con la fecha elegida.
+- Cuadrícula mensual de lunes a domingo (L, M, X, J, V, S, D), con navegación entre meses.
+- Día con sesión marcado con el token color.data.1, y el dato también en texto oculto para lectores de pantalla.
+- Días futuros deshabilitados, sin estilo de error ni de fallo.
+- Va dentro de una Sheet en móvil.
+- Navegable con teclado (flechas, Inicio/Fin, Re Pág/Av Pág) y con focus ring del sistema.
+- Textos en español, sin lenguaje de juicio: por ejemplo «Elegir día de la sesión» y error «Elige un día anterior a hoy».
+
+Mientras exista, no hay forma válida de resolver esta tarea solo con el sistema.

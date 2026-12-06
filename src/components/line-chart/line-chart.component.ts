@@ -3,7 +3,7 @@ import { CardComponent } from '../card'
 
 const LINE = { primary: 'text-data-1', secondary: 'text-data-2' }
 const DOT = { primary: 'bg-data-1', secondary: 'bg-data-2' }
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: true })
 
 @Component({
   selector: 'robur-line-chart',

@@ -1,0 +1,15 @@
+Falta una pieza: el sistema no tiene un aviso temporal (toast o snackbar). Ni el catálogo ni los patrones incluyen nada que se muestre solo y desaparezca pasados unos segundos.
+
+Lo más cercano no encaja:
+- Sheet es una hoja modal que bloquea la pantalla. No sirve para una confirmación breve.
+- ConfirmSheet pide confirmación antes de una acción que no se puede deshacer.
+- Card, con un temporizador hecho a mano, sería inventar una pieza que no existe.
+
+Propongo añadir un componente Toast (<robur-toast>) con:
+- Props: `message` (texto), `variant` (`success` | `info`), `duration` (milisegundos, por defecto 4000) y `open`.
+- Salida: `dismissed`, que se emite al cerrarse solo o a mano.
+- Accesibilidad: `role="status"` con `aria-live="polite"`, para que el lector de pantalla lo anuncie sin quitar el foco.
+- Estilo: un fondo, un texto y un borde ya existentes en los tokens, con un icono del juego cerrado (por ejemplo, el de check).
+- Texto de ejemplo: «Sesión guardada».
+
+Cuando exista, esta tarea se resuelve con un solo `<robur-toast>` que se abre al guardar la sesión.
