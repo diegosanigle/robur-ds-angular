@@ -16,8 +16,9 @@ cero es un dato, no un error.
 ## Comandos
 
 - `npm run storybook` — Storybook en local (puerto 6008)
-- `npm run check` — genera tokens, catálogo, datos del MCP y ficheros de Code Connect, y comprueba contraste, contratos, patrones, paridad con Figma, Code Connect, uso, MCP y corrector de evals
+- `npm run check` — genera tokens, catálogo, datos del MCP, ficheros de Code Connect y specs, y comprueba contraste, contratos, patrones, paridad con Figma, Code Connect, specs de Figma, uso, MCP y corrector de evals
 - `npm run figma:connect` — publica Code Connect en Figma (necesita un plan de pago y `FIGMA_ACCESS_TOKEN`)
+- `npm run figma:specs` — las specs de comportamiento, listas para escribirlas en Figma (`/sincronizar-figma`)
 - `npm test` — `check` + tests de las stories (interacción y accesibilidad)
 - `npm run build` — comprueba tipos y compila
 - `npm run docs` — genera la web de documentación
@@ -29,14 +30,14 @@ cero es un dato, no un error.
 - **Usa lo que hay.** Antes de escribir interfaz, busca en el catálogo un patrón; si no lo hay, componentes. Nunca un `<button>`, un `<input>` o un estilo propio para algo que ya existe: se usa su etiqueta, `<robur-button>` o `<robur-input>`.
 - **Si falta algo, para y propónlo.** Un token, una variante o un componente nuevo se propone con su motivo; no se improvisa.
 - **Ningún valor a mano.** Ni hex, ni primitivos, ni valores entre corchetes de Tailwind. Solo las clases del catálogo.
-- **El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés.
-- **Lo generado no se edita:** `src/styles/tokens.css`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `metrics/` y `site/`.
+- **El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés. Lo que diseño cambia en una spec de Figma es una propuesta: entra con `/revisar-specs` y la aprobación de una persona.
+- **Lo generado no se edita:** `src/styles/tokens.css`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json`, `metrics/` y `site/`.
 - **Terminado es en verde.** Un cambio no está hecho hasta que pasan `npm test` y `npm run build`.
 - Texto de la interfaz en español. Código y nombres de props en inglés.
 
 Las reglas de cada zona del repo están en `.claude/rules/` y se cargan solas al tocar
 esos ficheros. Los procedimientos largos son skills: `/nuevo-componente`,
-`/nueva-pantalla` y `/sincronizar-figma`.
+`/nueva-pantalla`, `/sincronizar-figma` y `/revisar-specs`.
 
 ## Contexto
 
