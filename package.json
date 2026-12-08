@@ -1,11 +1,11 @@
 {
   "name": "robur-ds",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "dev": "npm run tokens && ng serve",
-    "tokens": "node scripts/build-tokens.mjs",
-    "check": "node scripts/build-tokens.mjs && node scripts/build-catalog.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/build-specs.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-specs.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-mcp-remote.mjs && node scripts/check-evals.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-lifecycle.mjs",
+    "check": "npm run test:scripts && node scripts/build-tokens.mjs && node scripts/build-catalog.mjs && node scripts/build-lifecycle.mjs && node scripts/build-mcp-data.mjs && node scripts/build-code-connect.mjs && node scripts/build-specs.mjs && node scripts/check-contrast.mjs && node scripts/check-contracts.mjs && node scripts/check-patterns.mjs && node scripts/check-figma.mjs && node scripts/check-code-connect.mjs && node scripts/check-specs.mjs && node scripts/check-usage.mjs && node scripts/check-mcp.mjs && node scripts/check-mcp-remote.mjs && node scripts/check-evals.mjs && node scripts/check-version.mjs",
     "build": "npm run tokens && ng build && tsc -p .storybook/tsconfig.json --noEmit",
     "storybook": "npm run tokens && ng run robur-ds:storybook",
     "build-storybook": "npm run tokens && ng run robur-ds:build-storybook",
@@ -20,7 +20,10 @@
     "mcp": "node scripts/check-mcp.mjs",
     "mcp:remote": "node scripts/check-mcp-remote.mjs",
     "evals": "node evals/run.mjs",
-    "metrics": "node scripts/metrics.mjs"
+    "metrics": "node scripts/metrics.mjs",
+    "test:scripts": "node --test 'scripts/lib/*.test.mjs' 'mcp/*.test.mjs'",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node scripts/stamp-since.mjs && npm run check"
   },
   "private": true,
   "dependencies": {
@@ -42,6 +45,8 @@
     "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.0",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@figma/code-connect": "^2.1.0",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",

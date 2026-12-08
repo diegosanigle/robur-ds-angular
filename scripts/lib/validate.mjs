@@ -22,6 +22,8 @@ const STRUCTURAL = /^(#|\*|\[(attr|class|style)\.|\[(class|ngClass|style|ngStyle
 // Atributos que se quedan en la etiqueta de la pieza y no necesitan llegar al elemento nativo.
 const HOST = /^(class|id|role|aria-[\w-]+|data-[\w-]+)$/
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1)
+/** Qué usar en lugar de algo obsoleto y cuándo desaparece. */
+const obsolete = (d) => `${d.replacement ? ` Usa ${d.replacement} en su lugar.` : ''} Desaparece en la ${d.removeIn}.`
 const BLAME = /\b(objetivos?|metas?|fallaste|fallado|fracas\w+|no has (entrenado|cumplido|hecho)|deberías|te falta[n]?)\b|¡/i
 const eventOf = (prop) => prop.name[2].toLowerCase() + prop.name.slice(3)
 
@@ -84,6 +86,7 @@ export function validate(code, data, { level = 'screen' } = {}) {
         continue
       }
       const name = piece.name
+      if (piece.deprecated) add('deprecated-component', 'warning', `${name} está obsoleto.${obsolete(piece.deprecated)}`, at(m.index))
       const given = new Set()
       for (const attr of m[2].matchAll(/\s([\w.:\-#*@()[\]]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g)) {
         const raw = attr[1]
@@ -112,6 +115,8 @@ export function validate(code, data, { level = 'screen' } = {}) {
         } else if (prop.type === 'enum' && value !== undefined && !prop.values.includes(value)) {
           add('invalid-value', 'error', `${name}: ${bare}="${value}" no existe. Valores: ${prop.values.join(', ')}.`, at(m.index))
         }
+        if (prop?.deprecated) add('deprecated-prop', 'warning', `${name}: la prop "${prop.name}" está obsoleta.${obsolete(prop.deprecated)}`, at(m.index))
+        if (prop && value !== undefined && prop.deprecatedValues?.[value]) add('deprecated-value', 'warning', `${name}: ${bare}="${value}" está obsoleto.${obsolete(prop.deprecatedValues[value])}`, at(m.index))
       }
       for (const prop of piece.props.filter((p) => p.required && p.name !== 'children')) {
         if (given.has(prop.name)) continue
