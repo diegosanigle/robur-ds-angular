@@ -6,7 +6,7 @@ import figma from 'figma'
 
 export default {
   example: figma.code`<robur-tabs${' [label]="label"' + ' [tabs]="tabs"' + ' [value]="value"' + ' (change)="onChange($event)"'} />`,
-  imports: ['import { TabsComponent } from "robur-ds"'],
+  imports: ['import { TabsComponent } from "@robur-ds/angular"'],
   id: 'Tabs',
   metadata: { nestable: true },
 }

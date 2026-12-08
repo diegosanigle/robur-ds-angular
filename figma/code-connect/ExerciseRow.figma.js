@@ -15,7 +15,7 @@ export default {
   example: figma.code`<robur-exercise-row${' name="' + name + '"' + (target ? ' target="' + target + '"' : '') + ' [completed]="' + completed + '"' + ' (completedChange)="onCompletedChange($event)"'}>
   ${children}
 </robur-exercise-row>`,
-  imports: ['import { ExerciseRowComponent } from "robur-ds"'],
+  imports: ['import { ExerciseRowComponent } from "@robur-ds/angular"'],
   id: 'ExerciseRow',
   metadata: { nestable: true },
 }

@@ -11,13 +11,16 @@ import { root } from './lib/tokens.mjs'
 
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const errors = []
+// Dónde están el código y los tipos lo dice exports: cada tecnología compila a su manera.
+const entry = pkg.exports['.']
+const [code, types] = [entry.import ?? entry.default, entry.types].map((path) => path.replace(/^\.\//, ''))
 const expect = (label, ok) => ok || errors.push(label)
 
 const work = mkdtempSync(join(tmpdir(), 'paquete-'))
 const [packed] = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', work], { cwd: root, encoding: 'utf8' }))
 const files = packed.files.map((f) => f.path)
 
-for (const required of ['dist/index.js', 'dist/index.d.ts', 'dist/tokens.css', 'mcp/server.mjs', 'mcp/tools.mjs', 'mcp/data.json', 'scripts/lib/validate.mjs', 'scripts/lib/numbers.mjs', 'README.md', 'CHANGELOG.md'])
+for (const required of [code, types, 'dist/tokens.css', 'mcp/server.mjs', 'mcp/tools.mjs', 'mcp/data.json', 'scripts/lib/validate.mjs', 'scripts/lib/numbers.mjs', 'README.md', 'CHANGELOG.md'])
   expect(`el paquete lleva ${required}`, files.includes(required))
 expect('el paquete no lleva stories', !files.some((f) => /\.stories\./.test(f)))
 for (const folder of ['src/', 'evals/', 'tokens/'])
@@ -28,11 +31,14 @@ writeFileSync(join(work, 'package.json'), JSON.stringify({ name: 'app-de-prueba'
 execFileSync('npm', ['install', '--no-audit', '--no-fund', '--silent', join(work, packed.filename)], { cwd: work, stdio: 'inherit' })
 const installed = join(work, 'node_modules', ...pkg.name.split('/'))
 expect('se instala con su nombre', existsSync(join(installed, 'package.json')))
-const bundlePath = join(installed, 'dist', 'index.js')
-const bundle = existsSync(bundlePath) ? readFileSync(bundlePath, 'utf8') : ''
-// El framework es una dependencia del proyecto que instala el sistema: el paquete lo importa, no lo lleva dentro.
-for (const peer of Object.keys(pkg.peerDependencies ?? {}).filter((p) => !p.includes('-dom')))
-  expect(`${peer} no va dentro del paquete`, new RegExp(`from ["']${peer.replace('/', '\\/')}(/[^"']*)?["']`).test(bundle))
+const read = (path) => (existsSync(join(installed, path)) ? readFileSync(join(installed, path), 'utf8') : '')
+const [bundle, declarations] = [read(code), read(types)]
+// El framework es una dependencia del proyecto que instala el sistema: el paquete lo importa (en el
+// código o, si solo usa sus tipos, en las declaraciones), no lo lleva dentro.
+for (const peer of Object.keys(pkg.peerDependencies ?? {}).filter((p) => !p.includes('-dom'))) {
+  const imported = new RegExp(`from ["']${peer.replace('/', '\\/')}(/[^"']*)?["']`)
+  expect(`${peer} no va dentro del paquete`, imported.test(bundle) || imported.test(declarations))
+}
 
 const client = new Client({ name: 'check-package', version: '1.0.0' })
 try {

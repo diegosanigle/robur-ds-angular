@@ -14,20 +14,33 @@ Documentación: https://diegosanigle.github.io/robur-ds-angular/docs/
 
 Figma: https://www.figma.com/design/lTMwgNScwy7MEq8CaafRGC (la misma librería que el resto de tecnologías)
 
-Estado: tokens en dos temas, 11 componentes y 3 patrones con contrato, reglas y skills
+Estado: tokens en dos temas, 18 componentes y 5 patrones con contrato, reglas y skills
 para agentes, documentación generada, un MCP, evals y métricas, y comprobaciones de
-contraste, contratos, patrones, paridad con Figma, uso y accesibilidad en `npm test`.
+contraste, contratos, patrones, paridad con Figma, uso, accesibilidad y versión en `npm test`.
 
 Los tokens (`tokens/`), los contratos (`*.contract.json` y `*.pattern.json`), `evals/cases.json` y `figma/library.json` no se editan aquí: se cambian en `robur-ds-react` y se copian.
 
 ## Usar el sistema desde otro proyecto
 
-Añade el MCP a la configuración de tu agente (en Claude Code, un fichero `.mcp.json` en la raíz del proyecto):
+Se publica en npm como `@robur-ds/angular`, con versiones: lo que cambia en cada una está en
+[`CHANGELOG.md`](CHANGELOG.md).
+
+```bash
+npm install @robur-ds/angular
+```
+
+```css
+@import "@robur-ds/angular/tokens.css";
+@source "../node_modules/@robur-ds/angular/dist";
+```
+
+El paquete trae su MCP. Añádelo a la configuración de tu agente (en Claude Code, un fichero
+`.mcp.json` en la raíz del proyecto): así lee los contratos de la versión que tienes instalada.
 
 ```json
 {
   "mcpServers": {
-    "robur-ds": { "command": "npx", "args": ["-y", "github:diegosanigle/robur-ds-angular"] }
+    "robur-ds": { "command": "npx", "args": ["robur-ds-mcp"] }
   }
 }
 ```

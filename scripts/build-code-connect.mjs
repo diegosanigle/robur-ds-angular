@@ -9,6 +9,7 @@ import { root } from './lib/tokens.mjs'
 const library = JSON.parse(readFileSync(join(root, 'figma', 'library.json'), 'utf8'))
 const data = JSON.parse(readFileSync(join(root, 'mcp', 'data.json'), 'utf8'))
 const out = join(root, 'figma', 'code-connect')
+const PACKAGE = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).name
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
 // Sintaxis de las plantillas de Angular, la misma de los ejemplos de uso del catálogo.
@@ -17,7 +18,7 @@ const syntax = {
   tag: (piece) => piece.tag,
   component: (piece) => `${piece.name}Component`,
   source: (piece) => `src/components/${kebab(piece.name)}/${kebab(piece.name)}.component.ts`,
-  imports: (piece) => `import { ${piece.name}Component } from "robur-ds"`,
+  imports: (piece) => `import { ${piece.name}Component } from "${PACKAGE}"`,
   attr: (piece, prop) => prop,
   number: (attr, id) => `' [${attr}]="' + ${id} + '"'`,
   required: (attr, id) => `' [${attr}]="' + ${id} + '"'`,

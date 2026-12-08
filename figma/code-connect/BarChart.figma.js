@@ -11,7 +11,7 @@ const series = instance.getEnum('series', { 'primary': 'primary', 'secondary': '
 
 export default {
   example: figma.code`<robur-bar-chart${' title="' + title + '"' + ' [data]="data"' + (variant !== 'surface' ? ' variant="' + variant + '"' : '') + (series !== 'primary' ? ' series="' + series + '"' : '')} />`,
-  imports: ['import { BarChartComponent } from "robur-ds"'],
+  imports: ['import { BarChartComponent } from "@robur-ds/angular"'],
   id: 'BarChart',
   metadata: { nestable: true },
 }

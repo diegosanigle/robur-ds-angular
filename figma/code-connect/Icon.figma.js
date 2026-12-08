@@ -10,7 +10,7 @@ const size = instance.getEnum('size', { 'sm': 'sm', 'md': 'md', 'lg': 'lg' })
 
 export default {
   example: figma.code`<robur-icon${' name="' + name + '"' + (size !== 'md' ? ' size="' + size + '"' : '')} />`,
-  imports: ['import { IconComponent } from "robur-ds"'],
+  imports: ['import { IconComponent } from "@robur-ds/angular"'],
   id: 'Icon',
   metadata: { nestable: true },
 }

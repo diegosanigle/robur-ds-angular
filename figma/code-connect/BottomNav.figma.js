@@ -6,7 +6,7 @@ import figma from 'figma'
 
 export default {
   example: figma.code`<robur-bottom-nav${' [items]="items"' + ' [value]="value"'} />`,
-  imports: ['import { BottomNavComponent } from "robur-ds"'],
+  imports: ['import { BottomNavComponent } from "@robur-ds/angular"'],
   id: 'BottomNav',
   metadata: { nestable: true },
 }

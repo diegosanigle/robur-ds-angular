@@ -1,5 +1,5 @@
 {
- "name": "robur-ds",
+ "name": "@robur-ds/angular",
  "generated": "scripts/build-mcp-data.mjs",
  "components": {
   "BarChart": {
@@ -104,7 +104,7 @@
     }
    },
    "tag": "robur-bar-chart",
-   "example": "import { BarChartComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [BarChartComponent]\n<robur-bar-chart title=\"…\" [data]=\"…\" />",
+   "example": "import { BarChartComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [BarChartComponent]\n<robur-bar-chart title=\"…\" [data]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/BarChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-barchart--default"
   },
@@ -203,7 +203,7 @@
     }
    },
    "tag": "robur-bottom-nav",
-   "example": "import { BottomNavComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [BottomNavComponent]\n<robur-bottom-nav [items]=\"…\" value=\"…\" />",
+   "example": "import { BottomNavComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [BottomNavComponent]\n<robur-bottom-nav [items]=\"…\" value=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/BottomNav",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-bottomnav--default"
   },
@@ -332,7 +332,7 @@
     "type",
     "disabled"
    ],
-   "example": "import { ButtonComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [ButtonComponent]\n<robur-button>…</robur-button>",
+   "example": "import { ButtonComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [ButtonComponent]\n<robur-button>…</robur-button>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Button",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-button--primary"
   },
@@ -419,7 +419,7 @@
     }
    },
    "tag": "robur-card",
-   "example": "import { CardComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [CardComponent]\n<robur-card>…</robur-card>",
+   "example": "import { CardComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [CardComponent]\n<robur-card>…</robur-card>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Card",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-card--surface"
   },
@@ -517,7 +517,7 @@
     "name",
     "disabled"
    ],
-   "example": "import { CheckboxComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [CheckboxComponent]\n<robur-checkbox label=\"…\" />",
+   "example": "import { CheckboxComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [CheckboxComponent]\n<robur-checkbox label=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Checkbox",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-checkbox--default"
   },
@@ -626,7 +626,7 @@
    "nativeAttributes": [
     "disabled"
    ],
-   "example": "import { ChipComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [ChipComponent]\n<robur-chip>…</robur-chip>",
+   "example": "import { ChipComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [ChipComponent]\n<robur-chip>…</robur-chip>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Chip",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-chip--default"
   },
@@ -731,7 +731,7 @@
     }
    },
    "tag": "robur-exercise-row",
-   "example": "import { ExerciseRowComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [ExerciseRowComponent]\n<robur-exercise-row name=\"…\" [completed]=\"…\" (completedChange)=\"…\">…</robur-exercise-row>",
+   "example": "import { ExerciseRowComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [ExerciseRowComponent]\n<robur-exercise-row name=\"…\" [completed]=\"…\" (completedChange)=\"…\">…</robur-exercise-row>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/ExerciseRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-exerciserow--default"
   },
@@ -852,7 +852,7 @@
    "nativeAttributes": [
     "disabled"
    ],
-   "example": "import { HeatmapCellComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [HeatmapCellComponent]\n<robur-heatmap-cell [week]=\"…\" [sessions]=\"…\" />",
+   "example": "import { HeatmapCellComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [HeatmapCellComponent]\n<robur-heatmap-cell [week]=\"…\" [sessions]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/HeatmapCell",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-heatmapcell--default"
   },
@@ -945,7 +945,7 @@
     }
    },
    "tag": "robur-heatmap-year",
-   "example": "import { HeatmapYearComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [HeatmapYearComponent]\n<robur-heatmap-year [year]=\"…\" [weeks]=\"…\" />",
+   "example": "import { HeatmapYearComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [HeatmapYearComponent]\n<robur-heatmap-year [year]=\"…\" [weeks]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/HeatmapYear",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-heatmapyear--default"
   },
@@ -1035,7 +1035,7 @@
     }
    },
    "tag": "robur-icon",
-   "example": "import { IconComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [IconComponent]\n<robur-icon [name]=\"…\" />",
+   "example": "import { IconComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [IconComponent]\n<robur-icon [name]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Icon",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-icon--default"
   },
@@ -1163,7 +1163,7 @@
     "readonly",
     "required"
    ],
-   "example": "import { InputComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [InputComponent]\n<robur-input label=\"…\" />",
+   "example": "import { InputComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [InputComponent]\n<robur-input label=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Input",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-input--default"
   },
@@ -1267,7 +1267,7 @@
     }
    },
    "tag": "robur-line-chart",
-   "example": "import { LineChartComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [LineChartComponent]\n<robur-line-chart title=\"…\" [data]=\"…\" />",
+   "example": "import { LineChartComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [LineChartComponent]\n<robur-line-chart title=\"…\" [data]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/LineChart",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-linechart--default"
   },
@@ -1374,7 +1374,7 @@
     }
    },
    "tag": "robur-list-row",
-   "example": "import { ListRowComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [ListRowComponent]\n<robur-list-row title=\"…\">…</robur-list-row>",
+   "example": "import { ListRowComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [ListRowComponent]\n<robur-list-row title=\"…\">…</robur-list-row>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/ListRow",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-listrow--default"
   },
@@ -1513,7 +1513,7 @@
     "disabled",
     "required"
    ],
-   "example": "import { SelectComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [SelectComponent]\n<robur-select label=\"…\" [options]=\"…\" />",
+   "example": "import { SelectComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [SelectComponent]\n<robur-select label=\"…\" [options]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Select",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-select--default"
   },
@@ -1616,7 +1616,7 @@
     }
    },
    "tag": "robur-sheet",
-   "example": "import { SheetComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [SheetComponent]\n<robur-sheet [open]=\"…\" (close)=\"…\" title=\"…\">…</robur-sheet>",
+   "example": "import { SheetComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [SheetComponent]\n<robur-sheet [open]=\"…\" (close)=\"…\" title=\"…\">…</robur-sheet>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Sheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-sheet--open"
   },
@@ -1719,7 +1719,7 @@
    },
    "figma": {},
    "tag": "robur-stat-card",
-   "example": "import { StatCardComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [StatCardComponent]\n<robur-stat-card label=\"…\" value=\"…\" />",
+   "example": "import { StatCardComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [StatCardComponent]\n<robur-stat-card label=\"…\" value=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/StatCard",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-statcard--surface"
   },
@@ -1834,7 +1834,7 @@
     }
    },
    "tag": "robur-tabs",
-   "example": "import { TabsComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [TabsComponent]\n<robur-tabs label=\"…\" [tabs]=\"…\" value=\"…\" (change)=\"…\">…</robur-tabs>",
+   "example": "import { TabsComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [TabsComponent]\n<robur-tabs label=\"…\" [tabs]=\"…\" value=\"…\" (change)=\"…\">…</robur-tabs>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/Tabs",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-tabs--default"
   },
@@ -1905,7 +1905,7 @@
     }
    },
    "tag": "robur-week-strip",
-   "example": "import { WeekStripComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [WeekStripComponent]\n<robur-week-strip [days]=\"…\" />",
+   "example": "import { WeekStripComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [WeekStripComponent]\n<robur-week-strip [days]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/componentes/WeekStrip",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/componentes-weekstrip--default"
   }
@@ -1991,7 +1991,7 @@
     "Cerrar la hoja de cualquier forma equivale a cancelar."
    ],
    "tag": "robur-confirm-sheet",
-   "example": "import { ConfirmSheetComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [ConfirmSheetComponent]\n<robur-confirm-sheet [open]=\"…\" title=\"…\" description=\"…\" confirmLabel=\"…\" (confirm)=\"…\" (cancel)=\"…\" />",
+   "example": "import { ConfirmSheetComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [ConfirmSheetComponent]\n<robur-confirm-sheet [open]=\"…\" title=\"…\" description=\"…\" confirmLabel=\"…\" (confirm)=\"…\" (cancel)=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/patrones/ConfirmSheet",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/patrones-confirmsheet--default"
   },
@@ -2050,7 +2050,7 @@
     "La acción es un Button con texto visible."
    ],
    "tag": "robur-empty-state",
-   "example": "import { EmptyStateComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [EmptyStateComponent]\n<robur-empty-state title=\"…\" description=\"…\" />",
+   "example": "import { EmptyStateComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [EmptyStateComponent]\n<robur-empty-state title=\"…\" description=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/patrones/EmptyState",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/patrones-emptystate--default"
   },
@@ -2132,7 +2132,7 @@
     "El orden del foco es el orden visual: campos, acción principal, cancelar."
    ],
    "tag": "robur-form-layout",
-   "example": "import { FormLayoutComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [FormLayoutComponent]\n<robur-form-layout title=\"…\" submitLabel=\"…\" (submit)=\"…\">…</robur-form-layout>",
+   "example": "import { FormLayoutComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [FormLayoutComponent]\n<robur-form-layout title=\"…\" submitLabel=\"…\" (submit)=\"…\">…</robur-form-layout>",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/patrones/FormLayout",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/patrones-formlayout--default"
   },
@@ -2188,7 +2188,7 @@
     "El error es un role=\"alert\": se anuncia en cuanto aparece."
    ],
    "tag": "robur-screen-state",
-   "example": "import { ScreenStateComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [ScreenStateComponent]\n<robur-screen-state [state]=\"…\" />",
+   "example": "import { ScreenStateComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [ScreenStateComponent]\n<robur-screen-state [state]=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/patrones/ScreenState",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/patrones-screenstate--loading"
   },
@@ -2272,7 +2272,7 @@
     "Todo el flujo se puede hacer con el teclado."
    ],
    "tag": "robur-session-log",
-   "example": "import { SessionLogComponent } from 'robur-ds'\n\n// En el componente que la usa: imports: [SessionLogComponent]\n<robur-session-log [dayTypes]=\"…\" dayType=\"…\" (dayTypeChange)=\"…\" [exercises]=\"…\" (exerciseChange)=\"…\" (save)=\"…\" />",
+   "example": "import { SessionLogComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [SessionLogComponent]\n<robur-session-log [dayTypes]=\"…\" dayType=\"…\" (dayTypeChange)=\"…\" [exercises]=\"…\" (exerciseChange)=\"…\" (save)=\"…\" />",
    "docs": "https://diegosanigle.github.io/robur-ds-angular/docs/patrones/SessionLog",
    "storybook": "https://diegosanigle.github.io/robur-ds-angular/?path=/story/patrones-sessionlog--default"
   }
@@ -3102,8 +3102,9 @@
   "**Si falta algo, para y propónlo.** Un token, una variante o un componente nuevo se propone con su motivo; no se improvisa.",
   "**Ningún valor a mano.** Ni hex, ni primitivos, ni valores entre corchetes de Tailwind. Solo las clases del catálogo.",
   "**El código manda.** Un cambio empieza en `tokens/` o en un contrato, y de ahí va a Figma. Nunca al revés. Lo que diseño cambia en una spec de Figma es una propuesta: entra con `/revisar-specs` y la aprobación de una persona.",
-  "**Lo generado no se edita:** `src/styles/tokens.css`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json`, `metrics/` y `site/`.",
+  "**Lo generado no se edita:** `src/styles/tokens.css`, `src/data/lifecycle.json`, `docs/catalogo.md`, `mcp/data.json`, `figma/library.json`, `figma/code-connect/`, `figma/specs/`, `figma/specs.json`, `metrics/` y `site/`.",
   "**Terminado es en verde.** Un cambio no está hecho hasta que pasan `npm test` y `npm run build`.",
+  "**Versiones.** Cada PR que cambia lo que usan los productos lleva su nota en `.changeset/` (`/nota-de-cambio`). Antes de quitar algo, se marca obsoleto (`deprecated` en el contrato) en una versión anterior.",
   "Texto de la interfaz en español. Código y nombres de props en inglés."
  ],
  "writing": [

@@ -1,6 +1,41 @@
 {
-  "name": "robur-ds",
+  "name": "@robur-ds/angular",
   "version": "1.0.0",
+  "description": "Design System de Robur para Angular: componentes, patrones, tokens y su MCP.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegosanigle/robur-ds-angular.git"
+  },
+  "homepage": "https://diegosanigle.github.io/robur-ds-angular/",
+  "exports": {
+    ".": {
+      "types": "./dist/types/robur-ds-angular.d.ts",
+      "default": "./dist/fesm2022/robur-ds-angular.mjs"
+    },
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "types": "./dist/types/robur-ds-angular.d.ts",
+  "files": [
+    "dist",
+    "!dist/package.json",
+    "!dist/README.md",
+    "mcp/server.mjs",
+    "mcp/tools.mjs",
+    "mcp/data.json",
+    "scripts/lib/validate.mjs",
+    "scripts/lib/numbers.mjs",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@angular/forms": "^22.2.0"
+  },
   "scripts": {
     "ng": "ng",
     "dev": "npm run tokens && ng serve",
@@ -23,17 +58,12 @@
     "metrics": "node scripts/metrics.mjs",
     "test:scripts": "node --test 'scripts/lib/*.test.mjs' 'mcp/*.test.mjs'",
     "changeset": "changeset",
-    "version-packages": "changeset version && node scripts/stamp-since.mjs && npm run check"
+    "version-packages": "changeset version && node scripts/stamp-since.mjs && npm run check",
+    "build:lib": "ng-packagr -p ng-package.json -c tsconfig.lib.json && cp src/styles/tokens.css dist/tokens.css",
+    "release": "npm run build:lib && node scripts/check-package.mjs && changeset publish"
   },
-  "private": true,
   "dependencies": {
-    "@angular/common": "^22.2.0",
-    "@angular/compiler": "^22.2.0",
-    "@angular/core": "^22.2.0",
-    "@angular/forms": "^22.2.0",
-    "@angular/platform-browser": "^22.2.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zod": "^4.6.7"
   },
@@ -44,7 +74,12 @@
     "@angular/animations": "^22.2.0",
     "@angular/build": "^22.2.7",
     "@angular/cli": "^22.2.7",
+    "@angular/common": "^22.2.0",
+    "@angular/compiler": "^22.2.0",
     "@angular/compiler-cli": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@angular/forms": "^22.2.0",
+    "@angular/platform-browser": "^22.2.0",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.1.0",
     "@figma/code-connect": "^2.1.0",
@@ -56,8 +91,10 @@
     "@types/node": "^24.19.2",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
+    "ng-packagr": "^22.3.0",
     "playwright": "latest",
     "postcss": "^8.5.3",
+    "rxjs": "~7.8.0",
     "storybook": "^10.6.7",
     "tailwindcss": "^4.1.12",
     "typescript": "~6.0.2",
@@ -65,7 +102,6 @@
     "vitepress": "^1.6.4",
     "vitest": "latest"
   },
-  "type": "module",
   "bin": {
     "robur-ds-mcp": "mcp/server.mjs"
   }

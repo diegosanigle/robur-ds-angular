@@ -12,7 +12,7 @@ export default {
   example: figma.code`<robur-sheet${' [open]="open"' + ' (close)="onClose($event)"' + ' title="' + title + '"'}>
   ${children}
 </robur-sheet>`,
-  imports: ['import { SheetComponent } from "robur-ds"'],
+  imports: ['import { SheetComponent } from "@robur-ds/angular"'],
   id: 'Sheet',
   metadata: { nestable: true },
 }

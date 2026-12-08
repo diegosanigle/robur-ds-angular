@@ -15,7 +15,7 @@ export default {
   example: figma.code`<robur-list-row${' title="' + title + '"' + (detail ? ' detail="' + detail + '"' : '') + (value ? ' value="' + value + '"' : '') + (onSelect ? ' (select)="onSelect($event)"' : '')}>
   ${children}
 </robur-list-row>`,
-  imports: ['import { ListRowComponent } from "robur-ds"'],
+  imports: ['import { ListRowComponent } from "@robur-ds/angular"'],
   id: 'ListRow',
   metadata: { nestable: true },
 }

@@ -1,5 +1,6 @@
-import type { Preview } from '@storybook/angular-vite'
+import { componentWrapperDecorator, moduleMetadata, type Preview } from '@storybook/angular-vite'
 import '../src/styles/index.css'
+import { LifecycleBannerComponent } from './lifecycle-banner.component'
 
 const preview: Preview = {
   parameters: {
@@ -33,6 +34,8 @@ const preview: Preview = {
       document.documentElement.dataset['theme'] = context.globals['theme']
       return story()
     },
+    moduleMetadata({ imports: [LifecycleBannerComponent] }),
+    componentWrapperDecorator(LifecycleBannerComponent, (context) => ({ storyId: context.id })),
   ],
 }
 
