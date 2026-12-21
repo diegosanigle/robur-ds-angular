@@ -1,6 +1,6 @@
 {
   "name": "@robur-ds/angular",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design System de Robur para Angular: componentes, patrones, tokens y su MCP.",
   "type": "module",
   "repository": {
