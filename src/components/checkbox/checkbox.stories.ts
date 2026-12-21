@@ -29,3 +29,16 @@ export const Interaccion: Story = {
     await expect(canvas.getByRole('checkbox', { name: 'Flexiones' })).toBeChecked()
   },
 }
+
+/** Sin ratón: llega con Tab y Espacio la marca y la desmarca. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const checkbox = within(canvasElement).getByRole('checkbox', { name: 'Flexiones' })
+    await userEvent.tab()
+    await expect(checkbox).toHaveFocus()
+    await userEvent.keyboard(' ')
+    await expect(checkbox).toBeChecked()
+    await userEvent.keyboard(' ')
+    await expect(checkbox).not.toBeChecked()
+  },
+}

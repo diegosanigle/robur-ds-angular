@@ -41,6 +41,8 @@ const tokens = Object.keys(themes.light).map((name) => ({
   description: themes.light[name].description ?? '',
   light: reference(themes.light[name], name).replace('color.', ''),
   dark: reference(themes.dark[name], name).replace('color.', ''),
+  // El valor final, para que el validador proponga el token más cercano a un color a mano.
+  hex: { light: resolve('light', name), dark: resolve('dark', name) },
 }))
 const textStyles = Object.entries(typography).map(([name, t]) => ({ class: `text-${name.slice(5)}`, size: t.value.fontSize, weight: t.value.fontWeight, description: t.description ?? '' }))
 const radii = Object.keys(primitives).filter((n) => n.startsWith('radius.')).map((n) => `rounded-${n.slice(7)}`)
@@ -63,6 +65,11 @@ const data = {
   textStyles,
   radii,
   shadows,
+  // Los pasos en px, para que el validador proponga el más cercano a una medida a mano.
+  scale: {
+    spacing: parseFloat(primitives['space.unit'].value),
+    radii: Object.fromEntries(Object.keys(primitives).filter((n) => n.startsWith('radius.')).map((n) => [`rounded-${n.slice(7)}`, parseFloat(primitives[n].value)])),
+  },
   // Todas las clases de diseño que existen. Cualquier otra es un error.
   classes: [...tokens.flatMap((t) => t.classes), ...textStyles.map((t) => t.class), ...radii, ...shadows],
   contrast: pairs.map((p) => ({ ...p, light: round(contrast(resolve('light', p.fg), resolve('light', p.bg))), dark: round(contrast(resolve('dark', p.fg), resolve('dark', p.bg))) })),

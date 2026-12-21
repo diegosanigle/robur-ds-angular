@@ -44,3 +44,32 @@ test('sin nada obsoleto no hay avisos de obsoleto', () => {
   const issues = validate('<robur-button variant="primary">Guardar sesión</robur-button>', data())
   assert.equal(issues.filter((i) => i.rule.startsWith('deprecated-')).length, 0)
 })
+
+// Token sugerido: el validador propone, no decide.
+const real = () => JSON.parse(readFileSync(join(root, 'mcp', 'data.json'), 'utf8'))
+const message = (code, rule) => validate(code, real()).find((i) => i.rule === rule)?.message ?? ''
+
+test('un color a mano igual que un token propone ese token, según su uso', () => {
+  const d = real()
+  const secondary = d.tokens.find((t) => t.token === 'color.text.secondary').hex.light
+  assert.match(message(`<p class="text-[${secondary}]">Hola</p>`, 'no-hex'), /usa text-secondary/)
+  const surface = d.tokens.find((t) => t.token === 'color.bg.surface').hex.light
+  assert.match(message(`<div class="bg-[${surface}]" />`, 'no-hex'), /usa bg-surface/)
+})
+
+test('un color parecido sin ser igual propone el más cercano y pide decidir', () => {
+  // Un naranja algo más claro que bg-action: se nota la diferencia, pero es el más cercano.
+  assert.match(message('<div class="bg-[#d24a1a]" />', 'no-hex'), /más cercano es color\.bg\.action.*decide/)
+})
+
+test('un color que no se parece a ningún token pide proponer uno, sin crearlo', () => {
+  assert.match(message('<div class="bg-[#ff00aa]" />', 'no-hex'), /Ningún token se le parece: si hace falta uno nuevo, proponlo/)
+})
+
+test('una medida a mano propone el paso de la escala', () => {
+  assert.match(message('<div class="mt-[8px]" />', 'no-arbitrary'), /Es mt-2 \(8 px\)/)
+  assert.match(message('<div class="p-[13px]" />', 'no-arbitrary'), /p-3 \(12 px\), a 1 px/)
+  assert.match(message('<div class="rounded-[15px]" />', 'no-arbitrary'), /rounded-md \(16 px\)/)
+  assert.match(message('<p class="text-[15px]">x</p>', 'no-arbitrary'), /text-title o text-body \(16 px\)/)
+  assert.doesNotMatch(message('<div class="w-[37%]" />', 'no-arbitrary'), /más cercano/)
+})

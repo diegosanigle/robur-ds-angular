@@ -43,13 +43,14 @@ export const ConContenido: Story = {
 
 /** Comprueba el uso con teclado: la flecha derecha pasa a la pestaña siguiente y le da el foco. */
 export const Interaccion: Story = {
+  parameters: { states: ['selected'] },
   render: (args) => ({
     props: { ...args, value: 'semana' },
     template: `<robur-tabs [label]="label" [tabs]="tabs" [value]="value" (change)="value = $event"><p class="text-body">Periodo: {{ value }}</p></robur-tabs>`,
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('tab', { name: 'Semana' }))
+    await userEvent.tab()
     await userEvent.keyboard('{ArrowRight}')
     const mes = canvas.getByRole('tab', { name: 'Mes' })
     await expect(mes).toHaveAttribute('aria-selected', 'true')

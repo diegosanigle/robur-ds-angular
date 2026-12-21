@@ -36,6 +36,9 @@ paths:
   `submit`, `input`). Si el contrato obliga, detén el evento nativo dentro del componente.
 - Cada variante y cada estado tienen su story. Los componentes interactivos tienen además una
   story `Interaccion` que usa el componente como lo haría una persona y comprueba el resultado.
+- Un componente con foco, o que se cierra con Escape, tiene una story `Teclado` que lo usa sin
+  ratón, solo con `userEvent.tab()` y `userEvent.keyboard()`. Un estado sin story propia (la sección actual siempre está) lo declara la
+  story que lo enseña: `parameters: { states: ['current'] }`. `npm run check` lo comprueba.
 - Antes de programar un comportamiento, usa el que ya da el navegador: `<dialog>`, `<input>`,
   `<button>`, `<nav>`.
 - Zona pulsable de 44 px de alto como mínimo. Todo control tiene un nombre accesible.

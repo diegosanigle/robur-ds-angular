@@ -33,7 +33,7 @@ Trabaja en dos fases y **para entre una y otra**.
    cada uno con su comentario de una línea; solo clases de tokens. Sigue
    `.claude/rules/componentes.md` para los atributos nativos y la caja de la etiqueta.
 2. `<nombre>.stories.ts`: título `Componentes/<Nombre>`, `tags: ['autodocs']`, una story por
-   variante y por estado, y una story `Interaccion` si el componente es interactivo. Si lleva contenido, las stories
+   variante y por estado, y una story `Interaccion` si el componente es interactivo. Si tiene foco, una story `Teclado` que lo use solo con `userEvent.tab()` y `userEvent.keyboard()`; `check-stories` lo comprueba. Si lleva contenido, las stories
    usan `render` con una plantilla y `argsToTemplate`.
 3. `index.ts` y la exportación en `src/index.ts`.
 4. Añade el componente a `src/foundations/sampler.component.ts`, para que se pruebe en los dos temas.

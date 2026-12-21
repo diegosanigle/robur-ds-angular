@@ -16,7 +16,7 @@ cero es un dato, no un error.
 ## Comandos
 
 - `npm run storybook` — Storybook en local (puerto 6008)
-- `npm run check` — genera tokens, catálogo, datos del MCP, ficheros de Code Connect y specs, y comprueba contraste, contratos, patrones, paridad con Figma, Code Connect, specs de Figma, uso, MCP y corrector de evals
+- `npm run check` — genera tokens, catálogo, datos del MCP, ficheros de Code Connect y specs, y comprueba contraste, contratos, patrones, stories (variantes, estados y teclado), documentación (secciones y enlaces), paridad con Figma, Code Connect, specs de Figma, uso, MCP y corrector de evals
 - `npm run figma:connect` — publica Code Connect en Figma (necesita un plan de pago y `FIGMA_ACCESS_TOKEN`)
 - `npm run figma:specs` — las specs de comportamiento, listas para escribirlas en Figma (`/sincronizar-figma`)
 - `npm test` — `check` + tests de las stories (interacción y accesibilidad)

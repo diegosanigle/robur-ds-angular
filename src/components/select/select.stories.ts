@@ -38,3 +38,14 @@ export const Interaccion: Story = {
     await expect(select).toHaveValue('remo')
   },
 }
+
+/** Sin ratón: llega con Tab. Las opciones las abre la lista del sistema operativo. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: 'Ejercicio' })
+    await userEvent.tab()
+    await expect(select).toHaveFocus()
+    await userEvent.selectOptions(select, 'remo')
+    await expect(select).toHaveValue('remo')
+  },
+}

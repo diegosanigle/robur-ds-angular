@@ -54,3 +54,18 @@ export const Interaccion: Story = {
     await expect(canvas.getByRole('button', { name: 'Empuje' })).toHaveAttribute('aria-pressed', 'false')
   },
 }
+
+/** Sin ratón: Tab pasa de un chip al siguiente y Enter elige. */
+export const Teclado: Story = {
+  render: Interaccion.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.tab()
+    const pierna = canvas.getByRole('button', { name: 'Pierna' })
+    await expect(pierna).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(pierna).toHaveAttribute('aria-pressed', 'true')
+  },
+}

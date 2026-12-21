@@ -64,3 +64,18 @@ export const Interaccion: Story = {
     await expect(canvas.getByRole('button', { name: 'Quitar' })).toBeVisible()
   },
 }
+
+/** Sin ratón: Tab llega al título y después a la acción; Enter en el título abre el detalle. */
+export const Teclado: Story = {
+  args: Interaccion.args,
+  render: Interaccion.render,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: /Press de hombro/ })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.select).toHaveBeenCalledOnce()
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Quitar' })).toHaveFocus()
+  },
+}

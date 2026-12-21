@@ -22,6 +22,7 @@ export const Large: Story = { args: { size: 'lg' } }
 
 /** El juego completo, en su tamaño mayor. */
 export const Juego: Story = {
+  parameters: { allValues: ['name'] },
   decorators: [moduleMetadata({ imports: [IconComponent] })],
   render: () => ({
     props: { names: Object.keys(ICONS) },

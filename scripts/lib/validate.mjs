@@ -2,6 +2,7 @@
 // Lo usan el MCP (validate_code), la comprobación de uso (check-usage) y los evals.
 // `data` es el contenido de mcp/data.json.
 import { numberFormatIssues } from './numbers.mjs'
+import { colorHint, pixels, stepHint } from './suggest.mjs'
 
 const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Chip o Tabs', textarea: 'Input', dialog: 'Sheet' }
 const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke)-(.+)$/
@@ -22,6 +23,38 @@ const STRUCTURAL = /^(#|\*|\[(attr|class|style)\.|\[(class|ngClass|style|ngStyle
 // Atributos que se quedan en la etiqueta de la pieza y no necesitan llegar al elemento nativo.
 const HOST = /^(class|id|role|aria-[\w-]+|data-[\w-]+)$/
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1)
+// De qué uso es un color a mano, por lo que lleva justo delante: text-[#…], bg-[#…], color: '#…'.
+const GROUPS = [
+  [/bg-\[$/, 'bg'],
+  [/background(?:Color|-color)?\s*:\s*['"]?$/, 'bg'],
+  [/border(?:-[trblxyse])?-\[$/, 'border'],
+  [/border(?:Color|-color)?\s*:\s*['"]?[^'",;]*$/, 'border'],
+  [/(?<![\w-])text-\[$/, 'text'],
+  [/(?<![\w-])color\s*:\s*['"]?$/, 'text'],
+]
+const groupAt = (code, index) => GROUPS.find(([re]) => re.test(code.slice(Math.max(0, index - 40), index)))?.[1]
+
+// Clases de medida: su valor entre corchetes tiene un paso equivalente en la escala.
+const SPACING = /^-?(p[trblxyse]?|m[trblxyse]?|gap(-[xy])?|space-[xy]|w|h|size|min-w|max-w|min-h|max-h|inset(-[xy])?|top|right|bottom|left|translate-[xy])$/
+function scaleHint(cls, data) {
+  const m = /^(.+)-\[([^\]]+)\]$/.exec(cls.split(':').pop())
+  const px = m && pixels(m[2])
+  if (px === undefined || !data.scale) return ''
+  const [, prefix] = m
+  if (SPACING.test(prefix)) {
+    const unit = data.scale.spacing
+    const half = Math.round((px / unit) * 2) / 2
+    const steps = [Math.floor(half), Math.ceil(half), half].map((n) => ({ name: `${prefix}-${n}`, px: n * unit }))
+    return stepHint(Math.abs(px), steps.map((s) => ({ ...s, px: Math.abs(s.px) })))
+  }
+  if (/^rounded(-[trblse]{1,2})?$/.test(prefix)) {
+    const side = prefix.slice(7)
+    return stepHint(px, Object.entries(data.scale.radii).map(([name, value]) => ({ name: name.replace('rounded', `rounded${side}`), px: value })))
+  }
+  if (prefix === 'text') return stepHint(px, data.textStyles.map((t) => ({ name: t.class, px: parseFloat(t.size) })))
+  return ''
+}
+
 /** Qué usar en lugar de algo obsoleto y cuándo desaparece. */
 const obsolete = (d) => `${d.replacement ? ` Usa ${d.replacement} en su lugar.` : ''} Desaparece en la ${d.removeIn}.`
 const BLAME = /\b(objetivos?|metas?|fallaste|fallado|fracas\w+|no has (entrenado|cumplido|hecho)|deberías|te falta[n]?)\b|¡/i
@@ -37,8 +70,13 @@ export function validate(code, data, { level = 'screen' } = {}) {
   const tagOf = (name) => pieces[name].tag
 
   // 1. Valores a mano.
-  for (const m of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) add('no-hex', 'error', `Color a mano ${m[0]}: usa una clase de token (get_tokens).`, m.index)
-  for (const m of code.matchAll(/(?<![\w-])[a-z][\w:-]*-\[[^\]]+\]/g)) add('no-arbitrary', 'error', `Valor arbitrario "${m[0]}": usa una clase de la escala o propón un token.`, m.index)
+  // El mensaje propone el token más cercano; si no hay ninguno parecido, pide proponerlo.
+  for (const m of code.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    add('no-hex', 'error', `Color a mano ${m[0]}: usa una clase de token (get_tokens).${colorHint(m[0], data.tokens, groupAt(code, m.index))}`, m.index)
+  }
+  for (const m of code.matchAll(/(?<![\w-])[a-z][\w:-]*-\[[^\]]+\]/g)) {
+    add('no-arbitrary', 'error', `Valor arbitrario "${m[0]}": usa una clase de la escala o propón un token.${scaleHint(m[0], data)}`, m.index)
+  }
   if (level !== 'component') {
     for (const m of code.matchAll(/(?<![\w-])(?:style=["']|\[style[.\]]|\[ngStyle\])/g)) add('no-inline-style', 'error', 'Estilo en línea: usa clases de tokens.', m.index)
   }

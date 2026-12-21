@@ -30,6 +30,7 @@ export const Open: Story = {}
 
 /** Comprueba el ciclo completo: se abre desde un botón, se cierra y el foco vuelve al botón que la abrió. */
 export const Interaccion: Story = {
+  parameters: { states: ['closed', 'open'] },
   args: { open: false },
   render: (args) => ({
     props: { ...args, open: false },
@@ -42,6 +43,25 @@ export const Interaccion: Story = {
     const sheet = canvas.getByRole('dialog', { name: 'Semana 14' })
     await expect(sheet).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Cerrar' }))
+    await waitFor(() => expect(sheet).not.toBeVisible())
+    await expect(trigger).toHaveFocus()
+  },
+}
+
+/** Sin ratón: Enter la abre, el foco va a Cerrar, Enter la cierra y el foco vuelve al botón. */
+export const Teclado: Story = {
+  args: Interaccion.args,
+  render: Interaccion.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole('button', { name: 'Ver semana' })
+    await userEvent.tab()
+    await expect(trigger).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    const sheet = canvas.getByRole('dialog', { name: 'Semana 14' })
+    await waitFor(() => expect(sheet).toBeVisible())
+    await expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(sheet).not.toBeVisible())
     await expect(trigger).toHaveFocus()
   },

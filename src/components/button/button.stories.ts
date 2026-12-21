@@ -55,3 +55,15 @@ export const Interaccion: Story = {
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
+
+/** Sin ratón: llega con Tab y Enter o Espacio lanzan la acción. */
+export const Teclado: Story = {
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Guardar sesión' })
+    await userEvent.tab()
+    await expect(button).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ')
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}

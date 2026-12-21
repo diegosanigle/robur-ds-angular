@@ -33,3 +33,14 @@ export const Interaccion: Story = {
     await expect(input).toHaveValue('Sentadilla')
   },
 }
+
+/** Sin ratón: llega con Tab y se escribe con el teclado. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText('Nombre del ejercicio')
+    await userEvent.tab()
+    await expect(input).toHaveFocus()
+    await userEvent.keyboard('Remo')
+    await expect(input).toHaveValue('Remo')
+  },
+}

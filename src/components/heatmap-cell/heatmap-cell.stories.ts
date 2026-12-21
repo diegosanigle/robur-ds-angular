@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
 import { componentWrapperDecorator } from '@storybook/angular-vite'
-import { expect, within } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 import { HeatmapCellComponent } from './heatmap-cell.component'
 
 const meta: Meta<HeatmapCellComponent> = {
@@ -42,5 +42,18 @@ export const Niveles: Story = {
     await expect(canvas.getByRole('button', { name: 'Semana 11, 1 sesión' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Semana 15, descanso' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Semana 16, 2 sesiones, semana actual' })).toBeVisible()
+  },
+}
+
+/** Sin ratón: llega con Tab y Enter la pulsa. */
+export const Teclado: Story = {
+  play: async ({ canvasElement }) => {
+    const cell = within(canvasElement).getByRole('button', { name: 'Semana 14, 3 sesiones' })
+    const onClick = fn()
+    cell.addEventListener('click', onClick)
+    await userEvent.tab()
+    await expect(cell).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(onClick).toHaveBeenCalledOnce()
   },
 }
