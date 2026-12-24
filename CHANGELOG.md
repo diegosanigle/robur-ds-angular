@@ -1,5 +1,18 @@
 # @robur-ds/angular
 
+## 1.0.2
+
+### Patch Changes
+
+- [`8a997ad`](https://github.com/diegosanigle/robur-ds-angular/commit/8a997adb841a9ec474dcd10ded75315417f1b673) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Corrige `Button`, `Input` y `Select` en casos límite. No tienes que cambiar nada.
+
+  - `Button` conserva el foco al pasar a `loading`. Mientras carga sigue sin admitir
+    clics ni enviar el formulario.
+  - Una palabra muy larga, sin espacios, parte en líneas en `Button` y en las etiquetas y mensajes de
+    `Input` y `Select`. Antes se salía de la pantalla en un móvil.
+  - `Input` y `Select`: con `error=""` se vuelve a ver la ayuda.
+  - `Input` y `Select` muestran un solo indicador de foco, no dos.
+
 ## 1.0.1
 
 ### Patch Changes
