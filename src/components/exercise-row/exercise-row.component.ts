@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core'
+import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, inject, input, linkedSignal, output } from '@angular/core'
 import { CheckboxComponent } from '../checkbox'
 
 @Component({
@@ -7,7 +7,7 @@ import { CheckboxComponent } from '../checkbox'
   imports: [CheckboxComponent],
   host: { '[class]': 'classes()' },
   template: `
-    <robur-checkbox [label]="name()" [hint]="target()" [checked]="completed()" (checkedChange)="completedChange.emit($event)" />
+    <robur-checkbox [label]="name()" [hint]="target()" [checked]="checked()" (checkedChange)="change($event)" />
     <div class="grid grid-cols-3 gap-2 empty:hidden">
       <!-- Los campos de registro: series, repeticiones, peso. Máximo tres. -->
       <ng-content />
@@ -24,8 +24,21 @@ export class ExerciseRowComponent {
   /** Se emite con el nuevo estado al marcar o desmarcar. */
   readonly completedChange = output<boolean>()
 
+  /** @internal Lo que muestra la casilla: sigue a `completed`, salvo mientras se avisa de un cambio. */
+  protected readonly checked = linkedSignal(() => this.completed())
+  /** @internal */
+  readonly #injector = inject(Injector)
+
   /** @internal */
   protected readonly classes = computed(
     () => 'flex flex-col gap-3 rounded-md border border-default p-3.5 ' + (this.completed() ? 'bg-action-soft' : 'bg-surface'),
   )
+
+  /** @internal */
+  protected change(completed: boolean) {
+    this.checked.set(completed)
+    this.completedChange.emit(completed)
+    // La casilla se marca sola al pulsarla. Si la pantalla no acepta el cambio, vuelve a lo que dice `completed`.
+    afterNextRender(() => this.checked.set(this.completed()), { injector: this.#injector })
+  }
 }
