@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core'
+import { ApplicationRef, ChangeDetectionStrategy, Component, Injector, afterNextRender, booleanAttribute, computed, inject, input } from '@angular/core'
 
 const VARIANTS = {
   primary: 'px-6 py-3.5 bg-action text-on-action',
@@ -65,10 +65,21 @@ export class ButtonComponent {
     ].join(' '),
   )
 
+  private readonly app = inject(ApplicationRef)
+  private readonly injector = inject(Injector)
+  /** Ha pasado un clic y Angular todavía no ha repintado: `loading` puede no estar al día. */
+  private stale = false
+
   /** @internal Mientras carga, el clic no llega a `<robur-button>` ni envía el formulario. */
   protected blockWhileLoading(event: Event) {
-    if (!this.loading()) return
-    event.preventDefault()
-    event.stopPropagation()
+    // Un segundo clic antes de repintar vería el `loading` de antes: se repinta ya.
+    if (this.stale) this.app.tick()
+    if (this.loading()) {
+      event.preventDefault()
+      event.stopPropagation()
+      return
+    }
+    this.stale = true
+    afterNextRender(() => (this.stale = false), { injector: this.injector })
   }
 }

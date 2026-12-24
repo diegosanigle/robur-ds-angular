@@ -115,6 +115,33 @@ export const Teclado: Story = {
 
 const submit = fn()
 
+/** Dos clics sin ninguna pausa, antes de que Angular repinte: el formulario se envía una vez. */
+export const DobleClic: Story = {
+  render: (args) => ({
+    props: {
+      ...args,
+      saving: false,
+      send: (event: Event) => {
+        event.preventDefault()
+        submit()
+      },
+    },
+    template: `
+      <form (submit)="send($event)">
+        <robur-button type="submit" [loading]="saving" (click)="onClick($event); saving = true">{{ content }}</robur-button>
+      </form>
+    `,
+  }),
+  play: async ({ canvasElement, args }) => {
+    submit.mockClear()
+    const button = within(canvasElement).getByRole('button')
+    button.click()
+    button.click()
+    await expect(submit).toHaveBeenCalledOnce()
+    await expect(args.onClick).toHaveBeenCalledOnce()
+  },
+}
+
 /** Texto largo, también sin espacios, a 320 px. Al cargar, el formulario se envía una vez y el botón no pierde el foco. */
 export const CasosLimite: Story = {
   args: {
