@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { moduleMetadata } from '@storybook/angular-vite'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
+import { ButtonComponent } from '../../components/button'
 import { ConfirmSheetComponent } from './confirm-sheet.component'
 
 // Las entradas y las salidas `confirm` y `cancel`.
@@ -56,5 +58,66 @@ export const Interaccion: Story = {
     await expect(args.confirm).toHaveBeenCalledOnce()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
     await expect(args.cancel).toHaveBeenCalledOnce()
+  },
+}
+
+/** Se abre desde un botón y, al cancelar, el foco vuelve a él. Es el ejemplo de la documentación. */
+export const ConBoton: Story = {
+  tags: ['example'],
+  args: { open: false },
+  decorators: [moduleMetadata({ imports: [ButtonComponent] })],
+  render: (args) => ({
+    props: { ...args, open: false },
+    template: `<div class="p-5">
+      <robur-button variant="danger" (click)="open = true">Borrar sesión</robur-button>
+      <robur-confirm-sheet [title]="title" [description]="description" [confirmLabel]="confirmLabel" [open]="open" (confirm)="open = false" (cancel)="open = false" />
+    </div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const trigger = canvas.getByRole('button', { name: 'Borrar sesión' })
+    await userEvent.click(trigger)
+    const dialog = canvas.getByRole('dialog', { name: '¿Borrar esta sesión?' })
+    await waitFor(() => expect(dialog).toBeVisible())
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
+    await waitFor(() => expect(dialog).not.toBeVisible())
+    await expect(trigger).toHaveFocus()
+  },
+}
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** Con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { title: LONG, description: LONG, confirmLabel: LONG },
+  play: async ({ canvasElement }) => {
+    const dialog = within(canvasElement).getByRole('dialog')
+    await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth)
+    // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
+    await expect(within(dialog).getByRole('button', { name: 'Cancelar' }).clientHeight).toBeLessThan(60)
+  },
+}
+
+/** Al borrar una fila, el botón que abrió la hoja desaparece con ella: el foco se queda en la lista. */
+export const BorrarFila: Story = {
+  args: { open: false },
+  decorators: [moduleMetadata({ imports: [ButtonComponent] })],
+  render: (args) => ({
+    props: { ...args, rows: ['Empuje', 'Tirón'], target: '', without: (rows: string[], target: string) => rows.filter((row) => row !== target) },
+    template: `<ul class="flex flex-col gap-2 p-5">
+        @for (row of rows; track row) {
+          <li><robur-button variant="text" (click)="target = row">Quitar {{ row }}</robur-button></li>
+        }
+      </ul>
+      <robur-confirm-sheet [title]="title" [description]="description" [confirmLabel]="confirmLabel" [open]="target !== ''" (confirm)="rows = without(rows, target); target = ''" (cancel)="target = ''" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Quitar Tirón' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Borrar sesión' }))
+    await waitFor(() => expect(canvas.queryByRole('button', { name: 'Quitar Tirón' })).toBeNull())
+    await waitFor(() => expect(canvas.getByRole('list')).toHaveFocus())
+    // Y desde ahí se sigue con el teclado.
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Quitar Empuje' })).toHaveFocus()
   },
 }

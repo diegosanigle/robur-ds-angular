@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, input, output, viewChild } from '@angular/core'
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterRenderEffect, inject, input, output, viewChild } from '@angular/core'
+import { rememberFocus } from '../../utils/focus'
 
 let nextId = 0
 
@@ -19,7 +20,7 @@ let nextId = 0
       <div class="p-5 pb-8">
         <div aria-hidden="true" class="mx-auto mb-2 w-9 rounded-pill border-t-4 border-default"></div>
         <div class="mb-3 flex items-center justify-between gap-3">
-          <h2 [id]="titleId" class="text-h3">{{ title() }}</h2>
+          <h2 [id]="titleId" class="min-w-0 wrap-break-word text-h3">{{ title() }}</h2>
           <button
             type="button"
             aria-label="Cerrar"
@@ -49,14 +50,25 @@ export class SheetComponent {
   protected readonly titleId = `robur-sheet-${nextId++}-title`
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog')
 
+  private restoreFocus?: () => void
+
   constructor() {
     // <dialog> con showModal() ya atrapa el foco, cierra con Escape y devuelve el foco al cerrar.
     afterRenderEffect(() => {
       const element = this.dialog().nativeElement
       const open = this.open()
-      if (open && !element.open) element.showModal()
-      if (!open && element.open) element.close()
+      if (open && !element.open) {
+        this.restoreFocus = rememberFocus()
+        element.showModal()
+      }
+      if (!open && element.open) {
+        element.close()
+        this.restoreFocus?.()
+        this.restoreFocus = undefined
+      }
     })
+    // Lo que no hace el navegador: si quien la abrió ya no existe, o la hoja se quita abierta, el foco se perdería.
+    inject(DestroyRef).onDestroy(() => this.restoreFocus?.())
   }
 
   /** @internal La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa. */

@@ -12,8 +12,10 @@ const VARIANTS = {
   host: { class: 'contents' },
   template: `
     <button type="button" [disabled]="disabled()" [attr.aria-pressed]="selected()" [class]="classes()">
-      <!-- El texto del chip. -->
-      <ng-content />
+      <span class="min-w-0 wrap-break-word">
+        <!-- El texto del chip. -->
+        <ng-content />
+      </span>
     </button>
   `,
 })
@@ -30,7 +32,7 @@ export class ChipComponent {
   /** @internal */
   protected readonly classes = computed(() =>
     [
-      'inline-flex min-h-11 items-center justify-center rounded-pill border px-4',
+      'inline-flex min-h-11 max-w-full items-center justify-center rounded-pill border px-4 py-2',
       'text-control transition active:scale-95',
       'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
       this.selected() ? 'border-transparent bg-selected text-on-selected' : VARIANTS[this.variant()],

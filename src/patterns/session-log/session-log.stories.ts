@@ -75,3 +75,18 @@ export const TresToques: Story = {
     await expect(args.save).toHaveBeenCalledOnce()
   },
 }
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** En un móvil estrecho, con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: {
+    dayTypes: [LONG, 'Tirón'],
+    dayType: LONG,
+    exercises: [{ id: 'largo', name: LONG, target: LONG, completed: false }],
+  },
+  decorators: [componentWrapperDecorator((story) => `<div data-testid="caja" class="w-80">${story}</div>`)],
+  play: async ({ canvasElement }) => {
+    const box = within(canvasElement).getByTestId('caja')
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}

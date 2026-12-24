@@ -1,6 +1,8 @@
+import { signal } from '@angular/core'
 import type { Meta, StoryObj } from '@storybook/angular-vite'
-import { argsToTemplate, componentWrapperDecorator } from '@storybook/angular-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { argsToTemplate, componentWrapperDecorator, moduleMetadata } from '@storybook/angular-vite'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
+import { ButtonComponent } from '../../components/button'
 import { ScreenStateComponent } from './screen-state.component'
 
 // Las entradas y la salida `retry`.
@@ -41,5 +43,53 @@ export const Interaccion: Story = {
     await expect(canvas.getByRole('alert')).toHaveTextContent('No hay conexión')
     await userEvent.click(canvas.getByRole('button', { name: 'Reintentar' }))
     await expect(args.retry).toHaveBeenCalledOnce()
+  },
+}
+
+const LONG = 'Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+/** En un móvil estrecho, con una palabra más larga que la pantalla en cada texto. */
+export const CasosLimite: Story = {
+  args: { state: 'error', message: LONG, retry: fn() },
+  decorators: [componentWrapperDecorator((story) => `<div data-testid="caja" class="w-80">${story}</div>`)],
+  play: async ({ canvasElement }) => {
+    const box = within(canvasElement).getByTestId('caja')
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}
+
+const step = signal<'error' | 'loading' | 'ready'>('error')
+
+/** Al reintentar, el botón desaparece: el foco sigue en la pantalla mientras carga y cuando llegan los datos. */
+export const Reintento: Story = {
+  decorators: [moduleMetadata({ imports: [ButtonComponent] })],
+  render: () => {
+    step.set('error')
+    return {
+      props: {
+        step,
+        reload: () => {
+          step.set('loading')
+          setTimeout(() => step.set('ready'), 300)
+        },
+      },
+      template: `<section aria-label="Semana">
+        @if (step() === 'ready') {
+          <robur-button>Ver semana</robur-button>
+        } @else {
+          <robur-screen-state [state]="step()" (retry)="reload()" />
+        }
+      </section>`,
+    }
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const screen = canvas.getByRole('region', { name: 'Semana' })
+    await userEvent.click(canvas.getByRole('button', { name: 'Reintentar' }))
+    await waitFor(() => expect(canvas.getByRole('status')).toBeVisible())
+    await waitFor(() => expect(screen.contains(document.activeElement)).toBe(true), { timeout: 200 })
+    const next = await canvas.findByRole('button', { name: 'Ver semana' })
+    await waitFor(() => expect(screen.contains(document.activeElement)).toBe(true))
+    await userEvent.tab()
+    await expect(next).toHaveFocus()
   },
 }

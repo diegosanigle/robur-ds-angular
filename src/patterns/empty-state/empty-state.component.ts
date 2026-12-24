@@ -7,10 +7,10 @@ import { ButtonComponent } from '../../components/button'
   imports: [ButtonComponent],
   host: { class: 'flex flex-col items-center gap-2 px-5 py-8 text-center' },
   template: `
-    <h2 class="text-h3 text-primary">{{ title() }}</h2>
-    <p class="text-body text-secondary">{{ description() }}</p>
+    <h2 class="wrap-anywhere text-h3 text-primary">{{ title() }}</h2>
+    <p class="wrap-anywhere text-body text-secondary">{{ description() }}</p>
     @if (actionLabel(); as label) {
-      <div class="mt-4">
+      <div class="mt-4 max-w-full">
         <robur-button (click)="action.emit()">{{ label }}</robur-button>
       </div>
     }

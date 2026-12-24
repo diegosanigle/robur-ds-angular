@@ -3,15 +3,12 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { propsFromCode } from './lib/angular-meta.mjs'
+import { layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
 import { root } from './lib/tokens.mjs'
 
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'components', 'rules', 'accessibility']
-// Un patrón no dibuja controles: los pone el sistema.
-const RAW = ['button', 'input', 'select', 'textarea', 'a', 'dialog']
-// Ni decide el aspecto de las superficies: fondos, bordes, radios y sombras son de los componentes.
-const SURFACE = /(?<![\w-])(bg|border|rounded|shadow|ring|outline)-[a-z]/
 const errors = []
 const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
 const patterns = pieces('patterns')
@@ -37,9 +34,7 @@ for (const { name, slug, file } of patterns) {
   if (!same(imported, contract.components ?? [])) fail(`importa [${imported}] y el contrato declara components [${contract.components}]`)
   if (!imported.length) fail('no usa ningún componente del sistema')
 
-  for (const tag of RAW) if (new RegExp(`<${tag}[\\s>]`).test(code)) fail(`dibuja un <${tag}> propio: usa el componente del sistema`)
-  const surface = SURFACE.exec(code)
-  if (surface) fail(`usa la clase "${surface[0]}…": fondos, bordes, radios y sombras los ponen los componentes`)
+  for (const problem of layerProblems(code)) fail(problem)
 
   // Entradas, salidas (onX) y contenido (children), con los nombres neutros del contrato.
   const fromCode = propsFromCode(file(`${slug}.component.ts`), contract)

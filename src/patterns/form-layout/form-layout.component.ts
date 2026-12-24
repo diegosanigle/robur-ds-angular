@@ -9,7 +9,7 @@ import { ButtonComponent } from '../../components/button'
   // El submit nativo se detiene en el formulario: quien escucha (submit) recibe solo la salida del patrón.
   template: `
     <form novalidate class="flex flex-col gap-6" (submit)="$event.preventDefault(); $event.stopPropagation(); submit.emit()">
-      <h2 class="text-h2 text-primary">{{ title() }}</h2>
+      <h2 class="wrap-anywhere text-h2 text-primary">{{ title() }}</h2>
       <div class="flex flex-col gap-4">
         <!-- Los campos, en el orden en que se rellenan. -->
         <ng-content />

@@ -9,7 +9,7 @@ import { SheetComponent } from '../../components/sheet'
   host: { class: 'contents' },
   template: `
     <robur-sheet [open]="open()" [title]="title()" (close)="handleClose()">
-      <p class="text-body text-secondary">{{ description() }}</p>
+      <p class="wrap-anywhere text-body text-secondary">{{ description() }}</p>
       <div class="mt-6 flex flex-col gap-3">
         <robur-button variant="danger" fullWidth [loading]="loading()" (click)="confirm.emit()">{{ confirmLabel() }}</robur-button>
         <robur-button variant="secondary" fullWidth [disabled]="loading()" (click)="cancel.emit()">Cancelar</robur-button>

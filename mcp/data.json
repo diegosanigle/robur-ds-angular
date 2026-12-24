@@ -1991,6 +1991,7 @@
    ],
    "accessibility": [
     "Es una Sheet: diálogo modal con nombre, que se cierra con Escape y devuelve el foco.",
+    "Si al confirmar desaparece la fila que la abrió, el foco se queda en la lista.",
     "Cerrar la hoja de cualquier forma equivale a cancelar.",
     "Con loading no se puede cerrar de ninguna forma: la acción ya está en marcha."
    ],
@@ -2189,7 +2190,8 @@
    ],
    "accessibility": [
     "La carga es un role=\"status\": se anuncia sin mover el foco.",
-    "El error es un role=\"alert\": se anuncia en cuanto aparece."
+    "El error es un role=\"alert\": se anuncia en cuanto aparece.",
+    "Al pulsar Reintentar, el foco se queda en la pantalla: también al llegar los datos."
    ],
    "tag": "robur-screen-state",
    "example": "import { ScreenStateComponent } from '@robur-ds/angular'\n\n// En el componente que la usa: imports: [ScreenStateComponent]\n<robur-screen-state [state]=\"…\" />",
