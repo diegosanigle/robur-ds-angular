@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
 import { componentWrapperDecorator } from '@storybook/angular-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { SelectComponent } from './select.component'
 
 const OPTIONS = [
@@ -47,6 +47,23 @@ export const Teclado: Story = {
     await expect(select).toHaveFocus()
     await userEvent.selectOptions(select, 'remo')
     await expect(select).toHaveValue('remo')
+  },
+}
+
+/** El error que aparece después se anuncia: la zona que avisa ya estaba en la página, vacía. */
+export const ErrorDespues: Story = {
+  render: (args) => ({
+    props: { ...args, error: '' },
+    template: `<robur-select [label]="label" [placeholder]="placeholder" [options]="options" [error]="error" (focusout)="error = 'Elige un ejercicio.'" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const live = canvasElement.querySelector<HTMLElement>('[aria-live="polite"]')!
+    const field = within(canvasElement).getByLabelText('Ejercicio')
+    await expect(live).toBeEmptyDOMElement()
+    await userEvent.tab()
+    await userEvent.tab()
+    await waitFor(() => expect(live).toHaveTextContent('Elige un ejercicio.'))
+    await expect(field).toHaveAccessibleDescription('Elige un ejercicio.')
   },
 }
 

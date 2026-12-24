@@ -12,7 +12,8 @@ let nextId = 0
       #dialog
       [attr.aria-labelledby]="titleId"
       class="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto w-full max-w-120 rounded-t-xl bg-surface text-primary shadow-md backdrop:bg-overlay"
-      (close)="close.emit()"
+      (cancel)="handleCancel($event)"
+      (close)="handleClose()"
       (click)="$event.target === dialog && close.emit()"
     >
       <div class="p-5 pb-8">
@@ -56,5 +57,19 @@ export class SheetComponent {
       if (open && !element.open) element.showModal()
       if (!open && element.open) element.close()
     })
+  }
+
+  /** @internal La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa. */
+  protected handleCancel(event: Event) {
+    if (event.target !== this.dialog().nativeElement) return
+    event.preventDefault()
+    this.close.emit()
+  }
+
+  /** @internal A la segunda Escape seguida, Chrome cierra sin preguntar: si seguía abierta, se vuelve a abrir. */
+  protected handleClose() {
+    if (!this.open()) return
+    this.dialog().nativeElement.showModal()
+    this.close.emit()
   }
 }

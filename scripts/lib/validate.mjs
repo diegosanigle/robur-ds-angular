@@ -140,6 +140,7 @@ export function validate(code, data, { level = 'screen' } = {}) {
         const prop = piece.props.find((p) => p.name === propName)
         // Un valor enlazado solo se puede comprobar si es un texto literal: [variant]="'danger'".
         const value = bound ? /^'([^']*)'$/.exec(text ?? '')?.[1] : event || twoWay ? undefined : text
+        if (prop?.required && prop.type === 'string' && value?.trim() === '') add('empty-name', 'error', `${name}: "${bare}" está vacío y la pieza se queda sin nombre.`, at(m.index))
         if (!prop) {
           if (piece.extends) {
             // Angular no pasa los atributos de la etiqueta al elemento nativo: solo llegan los que la pieza declara.
@@ -161,6 +162,13 @@ export function validate(code, data, { level = 'screen' } = {}) {
         const label = prop.type === 'function' ? `la salida obligatoria "${eventOf(prop)}"` : `la prop obligatoria "${prop.name}"`
         add('missing-prop', 'error', `A ${name} le falta ${label}.`, at(m.index))
       }
+    }
+
+    // Un botón sin texto. Se mira aparte porque el texto va entre las etiquetas, no en una entrada.
+    for (const m of template.matchAll(/<([a-z][a-z0-9]*(?:-[a-z0-9]+)+)((?:\s+[\w.:\-#*@()[\]]+(?:=(?:"[^"]*"|'[^']*'))?)*)\s*(?:\/>|>\s*<\/\1>)/g)) {
+      const piece = byTag[m[1]]
+      const needsText = piece?.extends === 'button' && piece.props.some((p) => p.name === 'children' && p.required)
+      if (needsText && !/\[(textContent|innerText|innerHTML)\]=/.test(m[2])) add('empty-name', 'error', `${piece.name} no tiene texto: la pieza se queda sin nombre.`, at(m.index))
     }
 
     // 7. Textos: Robur registra, no juzga.

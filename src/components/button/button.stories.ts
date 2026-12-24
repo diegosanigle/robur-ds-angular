@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
-import { argsToTemplate } from '@storybook/angular-vite'
+import { argsToTemplate, moduleMetadata } from '@storybook/angular-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
+import { IconComponent } from '../icon'
 import { ButtonComponent } from './button.component'
 
 // Las entradas del componente, el contenido del botón y el clic nativo.
@@ -18,6 +19,7 @@ const meta: Meta<Args> = {
   component: ButtonComponent,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [IconComponent] })],
   args: { content: 'Guardar sesión', onClick: fn() },
   // `content` es lo que va entre las etiquetas (<ng-content>), no una entrada del componente.
   argTypes: { content: { control: 'text', table: { category: 'content' } } },
@@ -49,7 +51,41 @@ export const Disabled: Story = {
   },
 }
 
-export const Loading: Story = { args: { loading: true } }
+/** Mientras carga, el botón conserva su texto: sirve igual para guardar que para borrar. */
+export const Loading: Story = {
+  args: { loading: true },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Guardar sesión' })
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+  },
+}
+
+/** Junto a un botón de varias líneas, el corto no se estira en alto ni parte su palabra. */
+export const EnFila: Story = {
+  render: () => ({
+    template: `
+      <div class="flex w-80 gap-3">
+        <robur-button variant="danger">Borrar la sesión y todos sus ejercicios</robur-button>
+        <robur-button variant="secondary">Cancelar</robur-button>
+      </div>
+    `,
+  }),
+  play: async ({ canvasElement }) => {
+    const [long, short] = within(canvasElement).getAllByRole('button')
+    await expect(short.offsetHeight).toBeLessThan(long.offsetHeight)
+  },
+}
+
+/** Un icono delante del texto, con su hueco. */
+export const ConIcono: Story = {
+  render: () => ({ template: '<robur-button><robur-icon name="check" />Guardar sesión</robur-button>' }),
+  play: async ({ canvasElement }) => {
+    const label = within(canvasElement).getByRole('button', { name: 'Guardar sesión' }).querySelector('span')!
+    await expect(getComputedStyle(label).display).toContain('flex')
+    await expect(getComputedStyle(label).columnGap).toBe('8px')
+  },
+}
 
 export const FullWidth: Story = {
   args: { fullWidth: true },

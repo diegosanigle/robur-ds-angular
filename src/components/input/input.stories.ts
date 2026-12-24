@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
 import { componentWrapperDecorator } from '@storybook/angular-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { InputComponent } from './input.component'
 
 const meta: Meta<InputComponent> = {
@@ -42,6 +42,23 @@ export const Teclado: Story = {
     await expect(input).toHaveFocus()
     await userEvent.keyboard('Remo')
     await expect(input).toHaveValue('Remo')
+  },
+}
+
+/** El error que aparece después se anuncia: la zona que avisa ya estaba en la página, vacía. */
+export const ErrorDespues: Story = {
+  render: (args) => ({
+    props: { ...args, error: '' },
+    template: `<robur-input [label]="label" [placeholder]="placeholder" [error]="error" (focusout)="error = 'Escribe un nombre para el ejercicio.'" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const live = canvasElement.querySelector<HTMLElement>('[aria-live="polite"]')!
+    const field = within(canvasElement).getByLabelText('Nombre del ejercicio')
+    await expect(live).toBeEmptyDOMElement()
+    await userEvent.tab()
+    await userEvent.tab()
+    await waitFor(() => expect(live).toHaveTextContent('Escribe un nombre para el ejercicio.'))
+    await expect(field).toHaveAccessibleDescription('Escribe un nombre para el ejercicio.')
   },
 }
 

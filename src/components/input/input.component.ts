@@ -6,9 +6,9 @@ let nextId = 0
 @Component({
   selector: 'robur-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex flex-col gap-1.5 wrap-anywhere' },
+  host: { class: 'flex flex-col wrap-anywhere' },
   template: `
-    <label [attr.for]="inputId" class="text-control text-primary">{{ label() }}</label>
+    <label [attr.for]="inputId" class="mb-1.5 text-control text-primary">{{ label() }}</label>
     <input
       [id]="inputId"
       [type]="type()"
@@ -25,8 +25,14 @@ let nextId = 0
       [attr.aria-describedby]="message() ? messageId : null"
       [class]="classes()"
     />
-    @if (message(); as text) {
-      <p [id]="messageId" [class]="['text-sm', error() ? 'text-danger' : 'text-tertiary']">{{ text }}</p>
+    <!-- Siempre en la página, también vacía: así el lector de pantalla anuncia el error que llega después. -->
+    <div aria-live="polite">
+      @if (error(); as text) {
+        <p [id]="messageId" class="mt-1.5 text-sm text-danger">{{ text }}</p>
+      }
+    </div>
+    @if (!error() && hint()) {
+      <p [id]="messageId" class="mt-1.5 text-sm text-tertiary">{{ hint() }}</p>
     }
   `,
 })
