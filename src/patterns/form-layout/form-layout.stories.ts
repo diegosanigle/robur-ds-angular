@@ -46,7 +46,19 @@ export const ConError: Story = {
   render: form('<robur-input label="Nombre" error="Escribe un nombre para el ejercicio." /><robur-input label="Series" numeric value="3" />'),
 }
 
-export const Enviando: Story = { args: { submitting: true } }
+/** Mientras se envía, ni el botón ni la tecla Intro envían otra vez, y los campos siguen disponibles. */
+export const Enviando: Story = {
+  args: { submitting: true },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const save = canvas.getByRole('button', { name: 'Guardar ejercicio' })
+    await expect(save).toHaveAttribute('aria-busy', 'true')
+    await expect(canvas.getByLabelText('Nombre')).toBeEnabled()
+    await userEvent.type(canvas.getByLabelText('Nombre'), 'Sentadilla{Enter}')
+    await userEvent.click(save)
+    await expect(args.submit).not.toHaveBeenCalled()
+  },
+}
 
 /** Comprueba que el formulario se envía con la tecla Intro desde un campo. */
 export const Interaccion: Story = {
@@ -67,5 +79,33 @@ export const CasosLimite: Story = {
     await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
     // Una palabra corta no se parte por la mitad: «Cancelar» sigue en una línea.
     await expect(within(canvasElement).getByRole('button', { name: 'Cancelar' }).clientHeight).toBeLessThan(60)
+  },
+}
+
+/** Cancelar avisa y no envía. */
+export const Cancelar: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('heading', { name: 'Nuevo ejercicio' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancelar' }))
+    await expect(args.cancel).toHaveBeenCalledOnce()
+    await expect(args.submit).not.toHaveBeenCalled()
+  },
+}
+
+/** El foco sigue el orden en que se ve: los campos, la acción principal y cancelar. */
+export const Teclado: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    for (const label of ['Nombre', 'Series', 'Repeticiones']) {
+      await userEvent.tab()
+      await expect(canvas.getByLabelText(label)).toHaveFocus()
+    }
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Guardar ejercicio' })).toHaveFocus()
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Cancelar' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.cancel).toHaveBeenCalledOnce()
   },
 }

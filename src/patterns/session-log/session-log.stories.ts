@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
 import { componentWrapperDecorator } from '@storybook/angular-vite'
-import { expect, fn, userEvent, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { SessionLogComponent } from './session-log.component'
 import type { SessionExercise } from './session-log.component'
 
@@ -50,7 +50,16 @@ type Story = StoryObj<Args>
 
 export const Default: Story = {}
 
-export const Guardando: Story = { args: { saving: true } }
+/** Mientras se guarda, el botón no guarda otra vez. */
+export const Guardando: Story = {
+  args: { saving: true },
+  play: async ({ canvasElement, args }) => {
+    const save = within(canvasElement).getByRole('button', { name: 'Guardar sesión' })
+    await expect(save).toHaveAttribute('aria-busy', 'true')
+    await userEvent.click(save)
+    await expect(args.save).not.toHaveBeenCalled()
+  },
+}
 
 /** Comprueba la regla de los tres toques: tipo de día, ejercicio hecho y guardar. */
 export const TresToques: Story = {
@@ -62,12 +71,14 @@ export const TresToques: Story = {
         [dayType]="dayType"
         [exercises]="exercises"
         (dayTypeChange)="dayType = $event; exercises = build(dayType, done)"
-        (exerciseChange)="done = toggle(done, $event); exercises = build(dayType, done)"
+        (exerciseChange)="exerciseChange($event); done = toggle(done, $event); exercises = build(dayType, done)"
         (save)="save()"
       />`,
   }),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
+    // Un lector de pantalla dice cuántos ejercicios hay: son una lista.
+    await expect(within(canvas.getByRole('list')).getAllByRole('listitem')).toHaveLength(2)
     await userEvent.click(within(canvas.getByRole('group', { name: 'Tipo de día' })).getByRole('button', { name: 'Pierna' }))
     await userEvent.click(canvas.getByRole('checkbox', { name: 'Sentadilla' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Guardar sesión' }))
@@ -88,5 +99,32 @@ export const CasosLimite: Story = {
   play: async ({ canvasElement }) => {
     const box = within(canvasElement).getByTestId('caja')
     await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}
+
+/** El flujo entero sin ratón: elegir el tipo de día, marcar, desmarcar y guardar. */
+export const Teclado: Story = {
+  render: TresToques.render,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const chip = (name: string) => canvas.getByRole('button', { name })
+    for (const name of ['Empuje', 'Tirón', 'Pierna']) {
+      await userEvent.tab()
+      await expect(chip(name)).toHaveFocus()
+    }
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(chip('Pierna')).toHaveAttribute('aria-pressed', 'true'))
+    await expect(chip('Empuje')).toHaveAttribute('aria-pressed', 'false')
+    const exercise = await canvas.findByRole('checkbox', { name: 'Sentadilla' })
+    await userEvent.tab()
+    await expect(exercise).toHaveFocus()
+    await userEvent.keyboard(' ')
+    await expect(args.exerciseChange).toHaveBeenLastCalledWith({ id: 'sentadilla', completed: true })
+    await userEvent.keyboard(' ')
+    await expect(args.exerciseChange).toHaveBeenLastCalledWith({ id: 'sentadilla', completed: false })
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Guardar sesión' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.save).toHaveBeenCalledOnce()
   },
 }

@@ -124,3 +124,13 @@ export const ReintentoFallido: Story = {
     await expect(document.body).toHaveFocus()
   },
 }
+
+/** Sin nadie que escuche el reintento, el error se explica y no ofrece un botón que no haría nada. */
+export const SinReintento: Story = {
+  args: { state: 'error' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Comprueba la conexión y vuelve a intentarlo.')
+    await expect(canvas.queryByRole('button')).toBeNull()
+  },
+}

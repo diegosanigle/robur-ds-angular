@@ -1,9 +1,9 @@
 // Lee el sistema entero (componentes, patrones y sus contratos) para los generadores:
 // el catálogo, la documentación y, más adelante, el MCP.
 import { existsSync, readFileSync } from 'node:fs'
-import { parseStories } from './stories.mjs'
+import { parseStories, storyId } from './stories.mjs'
 import { membersFromCode, propsFromCode } from './angular-meta.mjs'
-import { kebab, pieces } from './pieces.mjs'
+import { pieces } from './pieces.mjs'
 
 function read(kind, folder, suffix) {
   return pieces(folder)
@@ -29,7 +29,7 @@ function read(kind, folder, suffix) {
           .map(({ kind: member, prop }) => ({ name: prop.name, twoWay: member === 'model' })),
         stories: parseStories(stories).stories.map((s) => ({
           name: s.name,
-          id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${kebab(s.name)}`,
+          id: storyId(title, s.name),
           // La que enseña la documentación en vivo: tags: ['example'].
           example: /\btags\s*:\s*\[[^\]]*['"]example['"]/.test(s.body),
         })),

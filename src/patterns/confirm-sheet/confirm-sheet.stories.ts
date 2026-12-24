@@ -40,6 +40,7 @@ export const Loading: Story = {
   args: { loading: true },
   play: async ({ canvasElement, args }) => {
     const dialog = within(canvasElement.ownerDocument.body).getByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
+    await expect(within(dialog).getByRole('button', { name: 'Cancelar' })).toBeDisabled()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cerrar' }))
     // Lo que lanza el navegador con Escape: primero `cancel` y, si nadie lo impide, `close`.
     await expect(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))).toBe(false)
@@ -122,5 +123,18 @@ export const BorrarFila: Story = {
     // Y desde ahí se sigue con el teclado.
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Quitar Empuje' })).toHaveFocus()
+  },
+}
+
+/** Cerrar la hoja de cualquier forma equivale a cancelar: con el botón Cerrar y con Escape. */
+export const CerrarCancela: Story = {
+  play: async ({ canvasElement, args }) => {
+    const dialog = within(canvasElement.ownerDocument.body).getByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
+    await expect(within(dialog).getByText('Se borran también sus ejercicios y deja de contar en el heatmap.')).toBeVisible()
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cerrar' }))
+    await expect(args.cancel).toHaveBeenCalledTimes(1)
+    // Lo que lanza el navegador con Escape.
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+    await expect(args.cancel).toHaveBeenCalledTimes(2)
   },
 }
