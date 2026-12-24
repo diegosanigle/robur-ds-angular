@@ -1,5 +1,12 @@
 # @robur-ds/angular
 
+## 1.0.5
+
+### Patch Changes
+
+- [`0e469dc`](https://github.com/diegosanigle/robur-ds-angular/commit/0e469dc267ca7d968182ae7fd2c824e63f83f475) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Los contratos de `ConfirmSheet` y `FormLayout` dicen dos cosas que faltaban: la hoja se cierra y la
+  fila se quita a la vez, y los campos pueden ser también `Select`. No tienes que cambiar nada.
+
 ## 1.0.4
 
 ### Patch Changes
