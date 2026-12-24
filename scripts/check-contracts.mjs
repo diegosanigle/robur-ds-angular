@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { propsFromCode } from './lib/angular-meta.mjs'
+import { propProblems } from './lib/contract-props.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
 import { colorClasses, primitives, root, themes, typography } from './lib/tokens.mjs'
@@ -11,9 +12,6 @@ import { checkBehavior } from './lib/specs.mjs'
 const REQUIRED = ['name', 'description', 'useWhen', 'avoidWhen', 'props', 'states', 'tokens', 'composes', 'rules', 'accessibility']
 const errors = []
 const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
-// Lo que dice el ciclo de vida no está en el código: no cuenta al comparar props.
-const LIFECYCLE = ['since', 'deprecated', 'deprecatedValues']
-const withoutLifecycle = (prop) => Object.fromEntries(Object.entries(prop).filter(([key]) => !LIFECYCLE.includes(key)))
 
 // Qué clases de Tailwind delatan el uso de cada token.
 const used = (pattern) => (code) => new RegExp(`(?<![\\w-])${pattern}(?![\\w-])`).test(code)
@@ -50,19 +48,9 @@ for (const { name, slug, file } of components) {
 
   // Props: mismos nombres, tipos, valores, obligatoriedad y valores por defecto.
   const fromCode = propsFromCode(file(`${slug}.component.ts`), contract)
-  const inContract = Object.fromEntries((contract.props ?? []).map((p) => [p.name, p]))
+  for (const problem of propProblems(fromCode, contract.props)) fail(problem)
   for (const { prop, description, event } of fromCode) {
-    let declared = inContract[prop.name] && withoutLifecycle(inContract[prop.name])
-    // En Angular una salida no puede ser obligatoria: de una prop función solo se comparan el nombre y el tipo.
-    if (declared && event) declared = { name: declared.name, type: declared.type }
-    if (!declared) fail(`la prop "${prop.name}" está en el código y no en el contrato`)
-    else if (JSON.stringify(declared, Object.keys(declared).sort()) !== JSON.stringify(prop, Object.keys(prop).sort())) {
-      fail(`la prop "${prop.name}" no coincide. Código: ${JSON.stringify(prop)} · Contrato: ${JSON.stringify(declared)}`)
-    }
     if (!description) fail(`${prop.name === 'children' ? 'el contenido (<ng-content />)' : event ? `la salida de "${prop.name}"` : `la prop "${prop.name}"`} no tiene comentario en el código`)
-  }
-  for (const propName of Object.keys(inContract)) {
-    if (!fromCode.some(({ prop }) => prop.name === propName)) fail(`la prop "${propName}" está en el contrato y no en el código`)
   }
 
   // Tokens: los que el código usa de verdad.
