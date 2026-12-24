@@ -42,8 +42,10 @@ export class ScreenStateComponent {
   constructor() {
     // Al reintentar, el botón desaparece con el foco puesto: se queda en la pantalla al cargar y al llegar los datos.
     afterRenderEffect(() => {
-      this.state()
+      const state = this.state()
       this.restoreFocus?.()
+      // Si ha vuelto a fallar, el reintento ha terminado.
+      if (state === 'error') this.restoreFocus = undefined
     })
     inject(DestroyRef).onDestroy(() => this.restoreFocus?.())
   }

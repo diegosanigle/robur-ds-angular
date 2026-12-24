@@ -4,7 +4,7 @@
 const RAW = ['button', 'input', 'select', 'textarea', 'a', 'dialog']
 // Tampoco disfraza de control una etiqueta cualquiera: <div role="button">.
 const ROLES = 'button|link|checkbox|radio|switch|tab|menuitem|menuitemcheckbox|menuitemradio|option|combobox|listbox|textbox|searchbox|slider|spinbutton'
-const CONTROL = new RegExp(`\\brole\\]?\\s*=[\\s\${"'\`]*(${ROLES})["'\`]`)
+const CONTROL = new RegExp(`(?<![\\w-])role\\]?\\s*=[\\s\${"'\`]*(${ROLES})["'\`]`)
 // Ni decide el aspecto de las superficies: fondos, bordes, radios y sombras son de los componentes.
 const SURFACE = /(?<![\w-])(bg|border|rounded|shadow|ring|outline)-[a-z]/
 

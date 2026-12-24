@@ -18,6 +18,7 @@ test('una etiqueta cualquiera que hace de control también lo es', () => {
 })
 
 test('los roles que solo describen no son un problema', () => {
+  assert.deepEqual(layerProblems('<div data-role="button">Hola</div>'), [])
   for (const role of ['status', 'alert', 'group', 'list']) assert.deepEqual(layerProblems(`<div role="${role}">Hola</div>`), [])
 })
 

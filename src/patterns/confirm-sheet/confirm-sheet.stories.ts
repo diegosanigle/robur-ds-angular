@@ -116,6 +116,9 @@ export const BorrarFila: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Borrar sesión' }))
     await waitFor(() => expect(canvas.queryByRole('button', { name: 'Quitar Tirón' })).toBeNull())
     await waitFor(() => expect(canvas.getByRole('list')).toHaveFocus())
+    // Al cambiar de ventana el navegador también lanza blur: el foco sigue siendo suyo.
+    canvas.getByRole('list').dispatchEvent(new FocusEvent('blur'))
+    await expect(canvas.getByRole('list')).toHaveFocus()
     // Y desde ahí se sigue con el teclado.
     await userEvent.tab()
     await expect(canvas.getByRole('button', { name: 'Quitar Empuje' })).toHaveFocus()
