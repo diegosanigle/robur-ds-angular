@@ -13,7 +13,15 @@ const VARIANTS = {
   // La etiqueta <robur-button> no pinta caja propia: la caja es el <button> de dentro.
   host: { class: 'contents' },
   template: `
-    <button [type]="type()" [disabled]="disabled() || loading()" [attr.aria-busy]="loading() || null" [class]="classes()">
+    <!-- Al cargar no se usa disabled: le quitaría el foco a quien navega con teclado. -->
+    <button
+      [type]="type()"
+      [disabled]="disabled()"
+      [attr.aria-busy]="loading() || null"
+      [attr.aria-disabled]="loading() || null"
+      [class]="classes()"
+      (click)="blockWhileLoading($event)"
+    >
       @if (loading()) {
         Guardando…
       } @else {
@@ -41,11 +49,19 @@ export class ButtonComponent {
   /** @internal */
   protected readonly classes = computed(() =>
     [
-      'inline-flex min-h-11 items-center justify-center gap-2 rounded-pill',
+      'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-pill wrap-anywhere',
       'text-title transition active:scale-98',
       'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100',
+      'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100',
       this.fullWidth() ? 'w-full' : '',
       VARIANTS[this.variant()],
     ].join(' '),
   )
+
+  /** @internal Mientras carga, el clic no llega a `<robur-button>` ni envía el formulario. */
+  protected blockWhileLoading(event: Event) {
+    if (!this.loading()) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
 }

@@ -6,7 +6,7 @@ let nextId = 0
 @Component({
   selector: 'robur-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex flex-col gap-1.5' },
+  host: { class: 'flex flex-col gap-1.5 wrap-anywhere' },
   template: `
     <label [attr.for]="inputId" class="text-control text-primary">{{ label() }}</label>
     <input
@@ -64,7 +64,7 @@ export class InputComponent implements FormValueControl<string> {
   /** @internal */
   protected readonly messageId = `${this.inputId}-message`
   /** @internal */
-  protected readonly message = computed(() => this.error() ?? this.hint())
+  protected readonly message = computed(() => this.error() || this.hint())
 
   /** @internal */
   protected readonly classes = computed(() =>

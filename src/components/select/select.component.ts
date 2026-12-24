@@ -8,7 +8,7 @@ let nextId = 0
   selector: 'robur-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IconComponent],
-  host: { class: 'flex flex-col gap-1.5' },
+  host: { class: 'flex flex-col gap-1.5 wrap-anywhere' },
   template: `
     <label [attr.for]="selectId" class="text-control text-primary">{{ label() }}</label>
     <div class="relative">
@@ -66,7 +66,7 @@ export class SelectComponent implements FormValueControl<string> {
   /** @internal */
   protected readonly messageId = `${this.selectId}-message`
   /** @internal */
-  protected readonly message = computed(() => this.error() ?? this.hint())
+  protected readonly message = computed(() => this.error() || this.hint())
 
   /** @internal */
   protected readonly classes = computed(() =>

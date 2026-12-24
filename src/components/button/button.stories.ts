@@ -38,7 +38,16 @@ export const Danger: Story = { args: { variant: 'danger', content: 'Borrar sesi�
 
 export const Text: Story = { args: { variant: 'text', content: 'Añadir ejercicio' } }
 
-export const Disabled: Story = { args: { disabled: true } }
+/** Un botón deshabilitado no lanza su acción. */
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button')
+    await expect(button).toBeDisabled()
+    button.click()
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
 
 export const Loading: Story = { args: { loading: true } }
 
@@ -47,7 +56,7 @@ export const FullWidth: Story = {
   parameters: { layout: 'padded' },
 }
 
-/** Comprueba que un clic llama a `onClick` y que un botón deshabilitado no lo hace. */
+/** Comprueba que un clic llama a `onClick`. */
 export const Interaccion: Story = {
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole('button', { name: 'Guardar sesión' })
@@ -65,5 +74,53 @@ export const Teclado: Story = {
     await userEvent.keyboard('{Enter}')
     await userEvent.keyboard(' ')
     await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}
+
+const submit = fn()
+
+/** Texto largo, también sin espacios, a 320 px. Al cargar, el formulario se envía una vez y el botón no pierde el foco. */
+export const CasosLimite: Story = {
+  args: {
+    content: 'Guardar la sesión de hoy y copiarla en Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente',
+  },
+  // El botón pasa a `loading` en el propio clic, antes del envío.
+  render: (args) => ({
+    props: {
+      ...args,
+      saving: false,
+      send: (event: Event) => {
+        event.preventDefault()
+        submit()
+      },
+    },
+    template: `
+      <form class="flex w-80 flex-col items-start gap-4" (submit)="send($event)">
+        <input aria-label="Nota" class="w-full rounded-md border border-control p-3.5" />
+        <robur-button type="submit" [loading]="saving" (click)="onClick($event); saving = true">{{ content }}</robur-button>
+      </form>
+    `,
+  }),
+  play: async ({ canvasElement, args }) => {
+    submit.mockClear()
+    const button = within(canvasElement).getByRole('button')
+    await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth)
+    await expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(320)
+
+    button.focus()
+    await userEvent.keyboard('{Enter}')
+    // Con `disabled` en lugar de `aria-disabled`, un clic real podría no enviar el formulario. Aquí no
+    // se ve, porque los eventos son simulados: si cambias cómo se bloquea, pruébalo a mano.
+    await expect(submit).toHaveBeenCalledOnce()
+    // Si el botón se deshabilita, el navegador le quita el foco al volver a pintar: hay que esperar.
+    await new Promise((done) => setTimeout(done, 100))
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(button).toHaveFocus()
+
+    await userEvent.dblClick(button)
+    await userEvent.keyboard('{Enter}')
+    await userEvent.type(within(canvasElement).getByLabelText('Nota'), 'Bien{Enter}')
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    await expect(submit).toHaveBeenCalledOnce()
   },
 }

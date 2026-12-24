@@ -44,3 +44,33 @@ export const Teclado: Story = {
     await expect(input).toHaveValue('Remo')
   },
 }
+
+const LARGO =
+  'Nombre del ejercicio tal y como quieres verlo en la biblioteca y en el historial: Electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Textos largos, también sin espacios, a 320 px, y un error que se vacía al corregirlo. */
+export const CasosLimite: Story = {
+  args: { label: LARGO, error: LARGO, hint: 'Podrás cambiarlo después.' },
+  render: (args) => ({
+    props: args,
+    template: `<robur-input [label]="label" [hint]="hint" [error]="error" (input)="error = ''" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const field = canvas.getByLabelText(LARGO)
+    const box = field.closest('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+
+    await expect(field).toBeInvalid()
+    await expect(field).toHaveAccessibleDescription(LARGO)
+
+    await userEvent.tab()
+    await expect(field).toHaveFocus()
+    await expect(getComputedStyle(field).outlineStyle).toBe('none')
+
+    await userEvent.type(field, 'Remo')
+    await expect(field).toBeValid()
+    await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
+    await expect(field).toHaveAccessibleDescription('Podrás cambiarlo después.')
+  },
+}
