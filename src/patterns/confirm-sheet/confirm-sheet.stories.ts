@@ -40,6 +40,10 @@ export const Loading: Story = {
   args: { loading: true },
   play: async ({ canvasElement, args }) => {
     const dialog = within(canvasElement.ownerDocument.body).getByRole<HTMLDialogElement>('dialog', { name: '¿Borrar esta sesión?' })
+    const confirm = within(dialog).getByRole('button', { name: 'Borrar sesión' })
+    await expect(confirm).toHaveAttribute('aria-busy', 'true')
+    await userEvent.click(confirm)
+    await expect(args.confirm).not.toHaveBeenCalled()
     await expect(within(dialog).getByRole('button', { name: 'Cancelar' })).toBeDisabled()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cerrar' }))
     // Lo que lanza el navegador con Escape: primero `cancel` y, si nadie lo impide, `close`.
