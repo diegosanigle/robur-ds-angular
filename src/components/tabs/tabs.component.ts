@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild } from '@angular/core'
+import { ChangeDetectionStrategy, Component, ElementRef, computed, input, output, viewChild } from '@angular/core'
 
 export interface Tab {
   value: string
@@ -15,13 +15,13 @@ let nextId = 0
     <div #list role="tablist" [attr.aria-label]="label()" class="flex gap-1 rounded-pill bg-surface p-1" (keydown)="onKeydown($event)">
       @for (tab of tabs(); track tab.value) {
         <button
-          [id]="id + '-tab-' + tab.value"
+          [id]="id + '-tab-' + $index"
           type="button"
           role="tab"
           [attr.aria-selected]="tab.value === value()"
           [attr.aria-controls]="tab.value === value() ? id + '-panel' : null"
-          [tabIndex]="tab.value === value() ? 0 : -1"
-          [class]="'min-h-11 flex-1 rounded-pill px-4 text-control transition active:scale-95 ' + (tab.value === value() ? 'bg-selected text-on-selected' : 'text-tertiary')"
+          [tabIndex]="$index === (active() < 0 ? 0 : active()) ? 0 : -1"
+          [class]="'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition active:scale-95 ' + (tab.value === value() ? 'bg-selected text-on-selected' : 'text-tertiary')"
           (click)="change.emit(tab.value)"
         >
           {{ tab.label }}
@@ -32,7 +32,7 @@ let nextId = 0
     <div
       [id]="id + '-panel'"
       role="tabpanel"
-      [attr.aria-labelledby]="id + '-tab-' + value()"
+      [attr.aria-labelledby]="active() < 0 ? null : id + '-tab-' + active()"
       tabindex="0"
       class="empty:hidden"
       (change)="$event.stopPropagation()"
@@ -54,6 +54,8 @@ export class TabsComponent {
 
   /** @internal */
   protected readonly id = `robur-tabs-${nextId++}`
+  /** @internal */
+  protected readonly active = computed(() => this.tabs().findIndex((tab) => tab.value === this.value()))
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list')
 
   /**
@@ -61,11 +63,13 @@ export class TabsComponent {
    * @internal
    */
   protected onKeydown(event: KeyboardEvent) {
+    // Con Alt, Ctrl o Cmd, la flecha es del navegador: por ejemplo, volver atrás.
+    if (event.altKey || event.ctrlKey || event.metaKey) return
     const tabs = this.tabs()
-    const index = tabs.findIndex((tab) => tab.value === this.value())
+    const index = this.active()
     const moves: Record<string, number> = {
       ArrowRight: (index + 1) % tabs.length,
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+      ArrowLeft: index > 0 ? index - 1 : tabs.length - 1,
       Home: 0,
       End: tabs.length - 1,
     }

@@ -24,5 +24,5 @@ export class CardComponent {
   readonly padding = input<'md' | 'lg'>('md')
 
   /** @internal */
-  protected readonly classes = computed(() => ['block rounded-lg', PADDINGS[this.padding()], VARIANTS[this.variant()]].join(' '))
+  protected readonly classes = computed(() => ['block wrap-break-word rounded-lg', PADDINGS[this.padding()], VARIANTS[this.variant()]].join(' '))
 }

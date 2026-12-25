@@ -15,7 +15,8 @@ let nextId = 0
       class="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto w-full max-w-120 rounded-t-xl bg-surface text-primary shadow-md backdrop:bg-overlay"
       (cancel)="handleCancel($event)"
       (close)="handleClose()"
-      (click)="$event.target === dialog && close.emit()"
+      (pointerdown)="pressedInside = $event.target !== dialog"
+      (click)="$event.target === dialog && !pressedInside && close.emit()"
     >
       <div class="p-5 pb-8">
         <div aria-hidden="true" class="mx-auto mb-2 w-9 rounded-pill border-t-4 border-default"></div>
@@ -51,6 +52,8 @@ export class SheetComponent {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog')
 
   private restoreFocus?: () => void
+  /** @internal Quien pulsa dentro y suelta fuera, como al seleccionar un texto, no está tocando fuera. */
+  protected pressedInside = false
 
   constructor() {
     // <dialog> con showModal() ya atrapa el foco, cierra con Escape y devuelve el foco al cerrar.

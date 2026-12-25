@@ -69,3 +69,20 @@ export const Teclado: Story = {
     await expect(pierna).toHaveAttribute('aria-pressed', 'true')
   },
 }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Un texto largo a 320 px: parte en líneas y el chip crece en alto. */
+export const CasosLimite: Story = {
+  render: () => ({
+    props: { LARGO },
+    template: `<div class="w-80"><robur-chip>{{ LARGO }}</robur-chip></div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    const chip = within(canvasElement).getByRole('button')
+    await expect(chip.scrollWidth).toBeLessThanOrEqual(chip.clientWidth)
+    await expect(chip.offsetHeight).toBeGreaterThan(44)
+  },
+}

@@ -57,3 +57,17 @@ export const Teclado: Story = {
     await expect(onClick).toHaveBeenCalledOnce()
   },
 }
+
+/** Más sesiones que niveles hay, y la semana en curso con el foco: el contorno cambia al del foco. */
+export const CasosLimite: Story = {
+  args: { sessions: 12, current: true },
+  play: async ({ canvasElement }) => {
+    const cell = within(canvasElement).getByRole('button', { name: 'Semana 14, 12 sesiones, semana actual' })
+    await expect(getComputedStyle(cell).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    const before = getComputedStyle(cell).outlineColor
+    await userEvent.tab()
+    await expect(cell).toHaveFocus()
+    await expect(getComputedStyle(cell).outlineStyle).toBe('solid')
+    await expect(getComputedStyle(cell).outlineColor).not.toBe(before)
+  },
+}

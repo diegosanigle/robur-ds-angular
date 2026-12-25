@@ -12,7 +12,7 @@ const SERIES = { primary: 'text-data-1', secondary: 'text-data-2' }
     <robur-card [variant]="variant()">
       <p [class]="'text-label uppercase ' + muted()">{{ label() }}</p>
       <p [class]="'mt-2 text-h1 tabular-nums ' + figure()">
-        {{ value() }}@if (unit(); as text) {<span [class]="'ml-1 text-title ' + muted()">{{ text }}</span>}
+        <span [class]="'whitespace-nowrap ' + (unit() ? 'mr-1' : '')">{{ value() }}</span><!-- Aquí puede partir la línea: si no caben juntas, la unidad pasa a la siguiente. --><wbr />@if (unit(); as text) {<span [class]="'text-title ' + muted()">{{ text }}</span>}
       </p>
     </robur-card>
   `,

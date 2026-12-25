@@ -139,3 +139,28 @@ export const EscapeRepetida: Story = {
     }
   },
 }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Un título largo, más contenido del que cabe y un arrastre que empieza dentro y acaba fuera, como al seleccionar texto. */
+export const CasosLimite: Story = {
+  args: { title: LARGO },
+  render: (args) => ({
+    props: { ...args },
+    template: `<robur-sheet [title]="title" [open]="open" (close)="close()">${'<p class="text-body">Serie</p>'.repeat(60)}</robur-sheet>`,
+  }),
+  play: async ({ canvasElement, args }) => {
+    const sheet = await within(canvasElement).findByRole<HTMLDialogElement>('dialog', { name: LARGO })
+    await expect(sheet.scrollWidth).toBeLessThanOrEqual(sheet.clientWidth)
+    await expect(sheet.offsetHeight).toBeLessThanOrEqual(window.innerHeight)
+    await expect(sheet.scrollHeight).toBeGreaterThan(sheet.clientHeight)
+
+    // Lo que lanza el navegador: se pulsa en el texto, se suelta en el velo y el clic le llega al <dialog>.
+    canvasElement.querySelector('p')!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }))
+    sheet.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }))
+    await expect(args.close).not.toHaveBeenCalled()
+    // Un toque que empieza en el velo sí avisa.
+    await userEvent.click(sheet)
+    await expect(args.close).toHaveBeenCalledOnce()
+  },
+}

@@ -62,3 +62,20 @@ export const CambioRechazado: Story = {
     }
   },
 }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Una etiqueta y una ayuda largas a 320 px, también sin espacios. */
+export const CasosLimite: Story = {
+  args: { label: LARGO, hint: LARGO },
+  render: (args) => ({
+    props: { ...args },
+    template: `<div class="w-80"><robur-checkbox [label]="label" [hint]="hint" /></div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    const checkbox = within(canvasElement).getByRole('checkbox', { name: LARGO })
+    await expect(checkbox).toHaveAccessibleDescription(LARGO)
+  },
+}

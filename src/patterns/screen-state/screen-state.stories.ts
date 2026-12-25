@@ -103,8 +103,8 @@ export const ReintentoFallido: Story = {
         step,
         reload: () => {
           step.set('loading')
-          setTimeout(() => step.set('error'), 200)
-          setTimeout(() => step.set('loading'), 600)
+          setTimeout(() => step.set('error'), 500)
+          setTimeout(() => step.set('loading'), 1000)
         },
       },
       template: '<robur-screen-state [state]="step()" (retry)="reload()" />',

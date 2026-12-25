@@ -26,7 +26,7 @@ const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGro
                 vector-effect="non-scaling-stroke"
               />
             </svg>
-            @for (point of chart().points; track point.label) {
+            @for (point of chart().points; track $index) {
               <span
                 [class]="'absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-pill ' + dot()"
                 [style.left.%]="point.x"
@@ -42,16 +42,16 @@ const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGro
           }
         </div>
         @if (data().length) {
-          <div aria-hidden="true" [class]="'flex justify-between text-label tabular-nums ' + muted()">
+          <div aria-hidden="true" [class]="'flex justify-between gap-3 text-label tabular-nums ' + muted()">
             <span>{{ data()[0].label }}</span>
             @if (data().length > 1) {
-              <span>{{ data()[data().length - 1].label }}</span>
+              <span class="text-right">{{ data()[data().length - 1].label }}</span>
             }
           </div>
         }
         <table class="sr-only">
           <tbody>
-            @for (point of chart().points; track point.label) {
+            @for (point of chart().points; track $index) {
               <tr>
                 <th scope="row">{{ point.label }}</th>
                 <td>{{ point.value }}</td>

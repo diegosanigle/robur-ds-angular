@@ -41,3 +41,29 @@ export const Lectura: Story = {
     await expect(canvas.getByRole('row', { name: '16-11 27,5' })).toBeInTheDocument()
   },
 }
+
+const LARGO = 'Press de hombro con mancuernas en banco inclinado: electroencefalografistasupercalifragilisticoespialidosootorrinolaringologicamente'
+
+/** Un título largo parte en líneas, dos registros pueden ser del mismo día y dos fechas largas no se tocan. */
+export const CasosLimite: Story = {
+  args: {
+    title: LARGO,
+    data: [
+      { label: 'miércoles 12 de marzo', value: 20 },
+      { label: 'miércoles 12 de marzo', value: 22.5 },
+      { label: 'miércoles 23 de septiembre', value: 25 },
+    ],
+  },
+  render: (args) => ({
+    props: { ...args },
+    template: `<div class="w-80"><robur-line-chart [title]="title" [data]="data" /></div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const box = canvasElement.querySelector('.w-80')!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    await expect(canvas.getAllByRole('row')).toHaveLength(3)
+    const [first, last] = canvas.getAllByText(/^miércoles/, { selector: 'span' })
+    await expect(last.getBoundingClientRect().left - first.getBoundingClientRect().right).toBeGreaterThanOrEqual(12)
+  },
+}

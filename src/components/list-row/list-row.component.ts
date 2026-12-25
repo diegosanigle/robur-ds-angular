@@ -12,7 +12,7 @@ import { IconComponent } from '../icon'
     @if (selectable) {
       <button
         type="button"
-        class="flex min-h-11 flex-1 items-center gap-3 py-3.5 text-left transition active:scale-99"
+        class="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5 text-left transition active:scale-99"
         (click)="select.emit()"
       >
         <ng-container *ngTemplateOutlet="content" />
@@ -21,10 +21,10 @@ import { IconComponent } from '../icon'
         }
       </button>
     } @else {
-      <div class="flex min-h-11 flex-1 items-center gap-3 py-3.5"><ng-container *ngTemplateOutlet="content" /></div>
+      <div class="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5"><ng-container *ngTemplateOutlet="content" /></div>
     }
     <ng-template #content>
-      <span class="flex min-w-0 flex-1 flex-col">
+      <span class="flex min-w-0 flex-1 flex-col wrap-break-word">
         <span class="text-title text-primary">{{ title() }}</span>
         @if (detail(); as text) {
           <span class="text-sm text-tertiary tabular-nums">{{ text }}</span>

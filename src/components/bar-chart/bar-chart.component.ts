@@ -14,7 +14,7 @@ const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGro
       <figure [attr.aria-label]="title()" class="flex flex-col gap-3">
         <figcaption [class]="'text-title ' + muted()">{{ title() }}</figcaption>
         <div aria-hidden="true" class="flex h-40 items-end gap-1 pt-5">
-          @for (bar of bars(); track bar.label) {
+          @for (bar of bars(); track $index) {
             <div class="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
               <span [class]="'text-label tabular-nums ' + muted()">{{ bar.text }}</span>
               <span [class]="'w-full shrink-0 rounded-t-xs ' + fill()" [style.height.%]="bar.height"></span>
@@ -22,13 +22,13 @@ const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGro
           }
         </div>
         <div aria-hidden="true" class="flex gap-1">
-          @for (bar of bars(); track bar.label) {
+          @for (bar of bars(); track $index) {
             <span [class]="'min-w-0 flex-1 truncate text-center text-label tabular-nums ' + muted()">{{ bar.label }}</span>
           }
         </div>
         <table class="sr-only">
           <tbody>
-            @for (bar of bars(); track bar.label) {
+            @for (bar of bars(); track $index) {
               <tr>
                 <th scope="row">{{ bar.label }}</th>
                 <td>{{ bar.value }}</td>

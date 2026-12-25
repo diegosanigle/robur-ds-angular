@@ -21,10 +21,11 @@ export interface NavItem {
         <a
           [href]="item.href"
           [attr.aria-current]="item.value === value() ? 'page' : null"
-          [class]="'flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-md px-3 py-1.5 text-label transition active:scale-95 ' + (item.value === value() ? 'bg-page text-primary' : 'text-tertiary')"
+          [class]="'flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-md px-3 py-1.5 text-center text-label transition active:scale-95 ' + (item.value === value() ? 'bg-page text-primary' : 'text-tertiary')"
         >
           <span aria-hidden="true" class="size-6"><ng-container *ngComponentOutlet="item.icon" /></span>
-          {{ item.label }}
+          <!-- Si aprieta, el texto ocupa también el margen del enlace antes de partir una palabra. -->
+          <span class="wrap-break-word" style="max-width: calc(100% + var(--spacing) * 5)">{{ item.label }}</span>
         </a>
       }
     </nav>
