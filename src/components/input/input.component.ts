@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input, model } from '@angular/core'
+import type { OnChanges, SimpleChanges } from '@angular/core'
 import type { FormValueControl } from '@angular/forms/signals'
+import { boundValue } from '../../utils/bound-value'
 
 let nextId = 0
 
@@ -13,7 +15,7 @@ let nextId = 0
       [id]="inputId"
       [type]="type()"
       [value]="value()"
-      (input)="value.set($any($event.target).value)"
+      (input)="bound.change($any($event.target).value)"
       [attr.name]="name() || null"
       [attr.placeholder]="placeholder() ?? null"
       [attr.autocomplete]="autocomplete() ?? null"
@@ -37,7 +39,7 @@ let nextId = 0
   `,
 })
 // FormValueControl: el campo funciona con los formularios de señales de Angular (`[formField]`).
-export class InputComponent implements FormValueControl<string> {
+export class InputComponent implements FormValueControl<string>, OnChanges {
   /** Texto visible que nombra el campo. Obligatorio: un campo sin etiqueta no es accesible. */
   readonly label = input.required<string>()
   /** Ayuda breve bajo el campo. */
@@ -71,6 +73,14 @@ export class InputComponent implements FormValueControl<string> {
   protected readonly messageId = `${this.inputId}-message`
   /** @internal */
   protected readonly message = computed(() => this.error() || this.hint())
+
+  /** @internal Si la pantalla no acepta un cambio, el campo vuelve a su valor. */
+  protected readonly bound = boundValue(this.value, 'value')
+
+  /** @internal */
+  ngOnChanges(changes: SimpleChanges) {
+    this.bound.bind(changes['value'])
+  }
 
   /** @internal */
   protected readonly classes = computed(() =>

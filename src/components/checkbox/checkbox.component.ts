@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core'
+import type { OnChanges, SimpleChanges } from '@angular/core'
 import type { FormCheckboxControl } from '@angular/forms/signals'
+import { boundValue } from '../../utils/bound-value'
 
 let nextId = 0
 
@@ -14,7 +16,7 @@ let nextId = 0
           [id]="inputId"
           type="checkbox"
           [checked]="checked()"
-          (change)="checked.set($any($event.target).checked)"
+          (change)="bound.change($any($event.target).checked)"
           [attr.name]="name() || null"
           [disabled]="disabled()"
           [attr.aria-labelledby]="labelId"
@@ -44,7 +46,7 @@ let nextId = 0
   `,
 })
 // FormCheckboxControl: la casilla funciona con los formularios de señales de Angular (`[formField]`).
-export class CheckboxComponent implements FormCheckboxControl {
+export class CheckboxComponent implements FormCheckboxControl, OnChanges {
   /** Texto visible que nombra la casilla. Obligatorio: una casilla sin etiqueta no es accesible. */
   readonly label = input.required<string>()
   /** Detalle breve bajo la etiqueta. */
@@ -64,4 +66,12 @@ export class CheckboxComponent implements FormCheckboxControl {
   protected readonly labelId = `${this.inputId}-label`
   /** @internal */
   protected readonly hintId = `${this.inputId}-hint`
+
+  /** @internal Si la pantalla no acepta un cambio, el campo vuelve a su valor. */
+  protected readonly bound = boundValue(this.checked, 'checked')
+
+  /** @internal */
+  ngOnChanges(changes: SimpleChanges) {
+    this.bound.bind(changes['checked'])
+  }
 }

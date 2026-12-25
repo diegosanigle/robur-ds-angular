@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
 import { componentWrapperDecorator } from '@storybook/angular-vite'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { InputComponent } from './input.component'
 
 const meta: Meta<InputComponent> = {
@@ -89,5 +89,29 @@ export const CasosLimite: Story = {
     await expect(field).toBeValid()
     await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
     await expect(field).toHaveAccessibleDescription('Podrás cambiarlo después.')
+  },
+}
+
+const onCambio = fn()
+
+/** Un campo que solo acepta cifras: si la app no acepta lo escrito, el campo sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: (args) => ({
+    props: { ...args, value: '', onCambio, accepts: (next: string) => /^\d*$/.test(next) },
+    template: `<robur-input [label]="label" [value]="value" (valueChange)="onCambio($event); value = accepts($event) ? $event : value" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByLabelText('Nombre del ejercicio')
+    await userEvent.type(input, '1')
+    await waitFor(() => expect(input).toHaveValue('1'))
+    // La misma letra dos veces: cada intento se avisa.
+    for (const times of [2, 3]) {
+      await userEvent.type(input, 'a')
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith('1a')
+      await waitFor(() => expect(input).toHaveValue('1'))
+    }
+    await userEvent.type(input, '2')
+    await waitFor(() => expect(input).toHaveValue('12'))
   },
 }

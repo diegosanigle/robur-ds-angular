@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite'
 import { componentWrapperDecorator } from '@storybook/angular-vite'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { SelectComponent } from './select.component'
 
 const OPTIONS = [
@@ -94,5 +94,27 @@ export const CasosLimite: Story = {
     await expect(field).toBeValid()
     await expect(canvas.getByText('Podrás cambiarlo después.')).toBeVisible()
     await expect(field).toHaveAccessibleDescription('Podrás cambiarlo después.')
+  },
+}
+
+const onCambio = fn()
+
+/** Si la app no acepta la opción, el campo sigue diciendo lo que dicen los datos. */
+export const CambioRechazado: Story = {
+  render: (args) => ({
+    props: { ...args, value: 'press', onCambio, accepts: (next: string) => next !== 'sentadilla' },
+    template: `<robur-select [label]="label" [options]="options" [placeholder]="placeholder" [value]="value" (valueChange)="onCambio($event); value = accepts($event) ? $event : value" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const select = within(canvasElement).getByRole('combobox', { name: 'Ejercicio' })
+    // La misma opción dos veces: cada intento se avisa.
+    for (const times of [1, 2]) {
+      await userEvent.selectOptions(select, 'sentadilla')
+      await expect(onCambio).toHaveBeenCalledTimes(times)
+      await expect(onCambio).toHaveBeenLastCalledWith('sentadilla')
+      await waitFor(() => expect(select).toHaveValue('press'))
+    }
+    await userEvent.selectOptions(select, 'remo')
+    await waitFor(() => expect(select).toHaveValue('remo'))
   },
 }
