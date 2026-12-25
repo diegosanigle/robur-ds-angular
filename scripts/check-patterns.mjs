@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { propsFromCode } from './lib/angular-meta.mjs'
 import { propProblems } from './lib/contract-props.mjs'
-import { layerProblems } from './lib/layer.mjs'
+import { codeFiles, layerProblems } from './lib/layer.mjs'
 import { checkLifecycle } from './lib/lifecycle.mjs'
 import { pascal, pieces } from './lib/pieces.mjs'
 import { root } from './lib/tokens.mjs'
@@ -31,11 +31,13 @@ for (const { name, slug, file } of patterns) {
   if (!code.includes(`export class ${name}Component`)) fail(`la clase no se llama ${name}Component`)
   if (!code.includes(`selector: 'robur-${slug}'`)) fail(`la etiqueta no es robur-${slug}`)
 
-  const imported = [...code.matchAll(/from '\.\.\/\.\.\/components\/([\w-]+)'/g)].map((m) => pascal(m[1]))
+  // Todo el código de la carpeta: un segundo fichero cumple las mismas reglas.
+  const files = codeFiles(file('')).map((path) => ({ path, text: readFileSync(file(path), 'utf8') }))
+  const imported = [...new Set(files.flatMap(({ text }) => [...text.matchAll(/from '(?:\.\.\/)+components\/([\w-]+)'/g)].map((m) => pascal(m[1]))))]
   if (!same(imported, contract.components ?? [])) fail(`importa [${imported}] y el contrato declara components [${contract.components}]`)
   if (!imported.length) fail('no usa ningún componente del sistema')
 
-  for (const problem of layerProblems(code)) fail(problem)
+  for (const { path, text } of files) for (const problem of layerProblems(text)) fail(`${path}: ${problem}`)
 
   // Entradas, salidas (onX) y contenido (children), con los nombres neutros del contrato.
   const fromCode = propsFromCode(file(`${slug}.component.ts`), contract)
