@@ -17,7 +17,7 @@ import { ButtonComponent } from '../../components/button'
       <div class="flex flex-col gap-2">
         <robur-button type="submit" fullWidth [loading]="submitting()">{{ submitLabel() }}</robur-button>
         @if (cancelLabel(); as label) {
-          <robur-button variant="secondary" fullWidth (click)="cancel.emit()">{{ label }}</robur-button>
+          <robur-button variant="secondary" fullWidth [disabled]="submitting()" (click)="cancel.emit()">{{ label }}</robur-button>
         }
       </div>
     </form>
@@ -30,7 +30,7 @@ export class FormLayoutComponent {
   readonly submitLabel = input.required<string>()
   /** Texto del botón para salir sin guardar. Si no se pasa, no hay botón. */
   readonly cancelLabel = input<string>()
-  /** El envío está en curso: bloquea el botón principal. */
+  /** El envío está en curso: bloquea los dos botones. */
   readonly submitting = input(false, { transform: booleanAttribute })
   /** Se emite al enviar el formulario, con el botón o con la tecla Intro. */
   readonly submit = output<void>()

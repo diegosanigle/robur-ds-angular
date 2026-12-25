@@ -20,7 +20,7 @@ export interface SessionExercise {
       <h2 class="text-h2 text-primary">Registrar sesión</h2>
       <div role="group" aria-label="Tipo de día" class="flex flex-wrap gap-2">
         @for (type of dayTypes(); track type) {
-          <robur-chip [selected]="type === dayType()" (click)="dayTypeChange.emit(type)">{{ type }}</robur-chip>
+          <robur-chip [selected]="type === dayType()" (click)="handleDayType(type)">{{ type }}</robur-chip>
         }
       </div>
       <ul class="flex flex-col gap-4">
@@ -30,7 +30,7 @@ export interface SessionExercise {
               [name]="exercise.name"
               [target]="exercise.target"
               [completed]="exercise.completed"
-              (completedChange)="exerciseChange.emit({ id: exercise.id, completed: $event })"
+              (completedChange)="handleExercise(exercise.id, $event)"
             />
           </li>
         }
@@ -46,7 +46,7 @@ export class SessionLogComponent {
   readonly dayType = input.required<string>()
   /** Los ejercicios del día elegido. */
   readonly exercises = input.required<SessionExercise[]>()
-  /** El guardado está en curso. */
+  /** El guardado está en curso: no se guarda otra vez ni se aceptan cambios. */
   readonly saving = input(false, { transform: booleanAttribute })
   /** Se emite con el tipo de día pulsado. */
   readonly dayTypeChange = output<string>()
@@ -54,4 +54,14 @@ export class SessionLogComponent {
   readonly exerciseChange = output<{ id: string; completed: boolean }>()
   /** Se emite al guardar la sesión. */
   readonly save = output<void>()
+
+  /** @internal Mientras se guarda, lo que se ve es lo que se está guardando: los cambios no salen de aquí. */
+  protected handleDayType(type: string) {
+    if (!this.saving()) this.dayTypeChange.emit(type)
+  }
+
+  /** @internal */
+  protected handleExercise(id: string, completed: boolean) {
+    if (!this.saving()) this.exerciseChange.emit({ id, completed })
+  }
 }

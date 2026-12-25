@@ -32,6 +32,9 @@ export const Default: Story = {}
 
 export const SinAccion: Story = {
   args: { title: 'Ningún ejercicio coincide', description: 'Prueba con otro nombre.', actionLabel: undefined },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).queryByRole('button')).toBeNull()
+  },
 }
 
 /** Comprueba que la acción se puede pulsar y avisa. */

@@ -74,6 +74,8 @@ export class SheetComponent {
   /** @internal La hoja solo se cierra cuando cambia `open`: Escape avisa, y decide quien la usa. */
   protected handleCancel(event: Event) {
     if (event.target !== this.dialog().nativeElement) return
+    // La segunda Escape seguida no se puede impedir, y detrás llega `close`: avisa él, para no avisar dos veces.
+    if (!event.cancelable) return
     event.preventDefault()
     this.close.emit()
   }

@@ -14,7 +14,7 @@ import { listenersOf } from '../../utils/outputs'
     } @else {
       <div role="alert" class="flex flex-col items-center gap-2 px-5 py-8 text-center">
         <h2 class="text-h3 text-primary">No se han podido cargar los datos</h2>
-        <p class="wrap-anywhere text-body text-secondary">{{ message() ?? 'Comprueba la conexión y vuelve a intentarlo.' }}</p>
+        <p class="wrap-anywhere text-body text-secondary">{{ message() || 'Comprueba la conexión y vuelve a intentarlo.' }}</p>
         @if (retryable) {
           <div class="mt-4">
             <robur-button variant="secondary" (click)="handleRetry()">Reintentar</robur-button>

@@ -134,3 +134,15 @@ export const SinReintento: Story = {
     await expect(canvas.queryByRole('button')).toBeNull()
   },
 }
+
+/** Con un mensaje vacío explica el error igual que sin mensaje: no deja un hueco. */
+export const MensajeVacio: Story = {
+  args: { state: 'error', message: '', retry: fn() },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText('Comprueba la conexión y vuelve a intentarlo.')).toBeVisible()
+    // Reintentar es una acción secundaria: no lleva fondo.
+    const retry = canvas.getByRole('button', { name: 'Reintentar' })
+    await expect(getComputedStyle(retry).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  },
+}
