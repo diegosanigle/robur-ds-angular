@@ -1,5 +1,16 @@
 # @robur-ds/angular
 
+## 1.0.6
+
+### Patch Changes
+
+- [`3692853`](https://github.com/diegosanigle/robur-ds-angular/commit/3692853e9b7acc7f36e8b7c1906638a298aa198f) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Si la pantalla no acepta un cambio, `Input`, `Select`, `Checkbox`, `ExerciseRow` y `SessionLog` vuelven a lo
+  que dicen los datos. Antes seguían mostrando lo que la persona había escrito, elegido o marcado.
+
+  Con `[(value)]`, `[(checked)]` o `[formField]` no tienes que cambiar nada. Si pasas un `[value]` que nunca cambia
+  y guardas lo escrito en otra variable al oír `(valueChange)`, usa `[(value)]`: ahora el campo muestra siempre
+  `[value]`. Lo mismo vale para `[checked]` y `(checkedChange)`.
+
 ## 1.0.5
 
 ### Patch Changes
