@@ -62,6 +62,7 @@ export const Interaccion: Story = {
     // Ninguna de las dos lleva fondo; la de borrar va en el color de peligro. Las dos miden lo mismo.
     const danger = within(dialog).getByRole('button', { name: 'Borrar sesión' })
     const secondary = within(dialog).getByRole('button', { name: 'Cancelar' })
+    for (const button of [danger, secondary]) await expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)')
     await expect(getComputedStyle(danger).color).not.toBe(getComputedStyle(secondary).color)
     await expect(danger.offsetWidth).toBe(secondary.offsetWidth)
     await expect(danger.getBoundingClientRect().top).toBeLessThan(secondary.getBoundingClientRect().top)

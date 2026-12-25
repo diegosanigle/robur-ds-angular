@@ -42,7 +42,10 @@ export const Interaccion: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('heading', { name: 'Aún no hay sesiones esta semana' })).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'Registrar sesión' }))
+    // Es la acción principal: lleva fondo.
+    const action = canvas.getByRole('button', { name: 'Registrar sesión' })
+    await expect(getComputedStyle(action).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    await userEvent.click(action)
     await expect(args.action).toHaveBeenCalledOnce()
   },
 }
