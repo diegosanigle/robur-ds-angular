@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { exampleStory } from './lib/docs.mjs'
+import { initialValue } from './lib/initial-value.mjs'
 import { lifecycleNote } from './lib/lifecycle.mjs'
 import { components, patterns } from './lib/system.mjs'
 import { colorClasses, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
@@ -84,7 +85,7 @@ ${list(item.avoidWhen)}
 ${props.map((p) => `| \`${p.name}\`${p.required ? ' *' : ''} | ${type(p)} | ${p.default === undefined ? '—' : `\`${p.default}\``} | ${esc(item.propDocs[p.name] || '—')} |`).join('\n')}
 
 \\* obligatoria${native ? `. Del \`<${item.extends}>\` nativo admite además ${native}.` : ''}
-${events.length ? `\n## Salidas\n\n| Salida | Se escucha con | Cuándo se emite |\n|---|---|---|\n${events.map((e) => `| \`${e.event}\` | \`(${e.event})\` | ${esc(item.propDocs[e.name] || '—')} |`).join('\n')}\n` : ''}${content ? `\n## Contenido\n\nLo que va entre \`<${item.tag}>\` y \`</${item.tag}>\`.\n\n| Obligatorio | Qué va dentro |\n|---|---|\n| ${content.required ? 'sí' : 'no'} | ${esc(item.propDocs.children || '—')} |\n` : ''}
+${events.length ? `\n## Salidas\n\n| Salida | Se escucha con | Cuándo se emite |\n|---|---|---|\n${events.map((e) => `| \`${e.event}\` | \`(${e.event})\` | ${esc(item.propDocs[e.name] || '—')} |`).join('\n')}\n` : ''}${content ? `\n## Contenido\n\nLo que va entre \`<${item.tag}>\` y \`</${item.tag}>\`.\n\n| Obligatorio | Qué va dentro |\n|---|---|\n| ${content.required ? 'sí' : 'no'} | ${esc(item.propDocs.children || '—')} |\n` : ''}${initialValue(item.name)}
 ## Reglas
 
 ${list(item.rules)}
