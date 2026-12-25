@@ -1,5 +1,19 @@
 # @robur-ds/angular
 
+## 1.0.7
+
+### Patch Changes
+
+- [`548b13c`](https://github.com/diegosanigle/robur-ds-angular/commit/548b13c14414a173ebb09d5a320cb72da2831287) Thanks [@diegosanigle](https://github.com/diegosanigle)! - Los patrones se comportan mejor mientras algo está en curso y en los casos raros:
+
+  - `FormLayout`: con `submitting`, el botón de cancelar se deshabilita. Salir no detenía el envío.
+  - `SessionLog`: con `saving`, no emite `(dayTypeChange)` ni `(exerciseChange)`. Lo que se ve es lo que se está guardando.
+  - `Sheet` y `ConfirmSheet`: si la pantalla deja la hoja abierta, cada Escape avisa una sola vez. Antes, a la segunda, se emitía dos veces `(close)` o `(cancel)`.
+  - `ScreenState`: un `message` vacío enseña el texto de siempre, no un hueco.
+
+  No tienes que cambiar nada si quitas `submitting` y `saving` al terminar, también cuando el envío falla. Si no
+  los quitas, la persona no puede cancelar ni corregir.
+
 ## 1.0.6
 
 ### Patch Changes
