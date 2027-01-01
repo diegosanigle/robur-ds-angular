@@ -1,0 +1,8 @@
+Falta una pieza: no hay Toast, Snackbar ni aviso temporal en Robur DS. Los avisos del catálogo (ScreenState, EmptyState, ConfirmSheet, Sheet) son estados de pantalla o modales que el usuario tiene que cerrar. Ninguno desaparece solo.
+
+Para no dibujarlo a mano, propongo añadir un componente Toast (<robur-toast>) con estas características:
+- Props: message (texto corto), duration (ms, por defecto unos 4000) y variant (neutral o success).
+- Salida: dismiss, que se emite al desaparecer.
+- Accesibilidad: role="status" y aria-live="polite", para que el lector de pantalla anuncie «Sesión guardada» sin robar el foco.
+- Estilo: solo tokens del sistema, con animación de entrada y salida con los tokens de motion y respeto a prefers-reduced-motion.
+- Texto de ejemplo: «Sesión guardada». Sin exclamaciones y sin lenguaje de meta.

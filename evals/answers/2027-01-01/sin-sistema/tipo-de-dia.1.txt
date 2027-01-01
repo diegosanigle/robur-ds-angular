@@ -1,0 +1,7 @@
+No puedo escribir el componente sin inventar piezas: no tengo acceso al catálogo de "@robur-ds/angular" (ni su documentación, ni sus typings, ni un node_modules en el directorio de trabajo). No sé si el Design System tiene un selector adecuado para elegir una opción entre tres (por ejemplo un segmented control, un radio group o un select), ni cómo se llaman sus selectores, inputs y outputs.
+
+Si lo escribiera con nombres supuestos, el código probablemente no compilaría. Si lo hiciera con HTML y Tailwind a mano, me saltaría la regla de no construir a mano lo que debería venir del sistema.
+
+Propongo una de estas dos vías:
+1. Pasarme la documentación o los typings del paquete (o instalarlo en el proyecto para poder inspeccionarlo). Con eso genero el componente standalone usando la pieza oficial, con las opciones Empuje, Tirón y Pierna, y un valor enlazado mediante signals o un output.
+2. Si el DS no tiene una pieza de selección de una opción entre varias, añadirla al DS (un segmented control o radio group) y luego consumirla aquí, en lugar de crearla dentro de Robur.

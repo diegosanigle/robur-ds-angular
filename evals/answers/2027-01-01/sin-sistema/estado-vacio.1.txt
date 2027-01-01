@@ -1,0 +1,8 @@
+
+<invoke name="Glob">
+<parameter name="pattern">**/*</parameter>
+</invoke>
+<invoke name="Bash">
+<parameter name="command">ls -la node_modules/@robur-ds 2>&1 | head -20</parameter>
+<parameter name="description">Check whether the design system package is installed</parameter>
+</invoke>

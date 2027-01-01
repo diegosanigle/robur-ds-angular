@@ -1,0 +1,17 @@
+Falta una pieza: el sistema no tiene un selector de fecha ni un calendario.
+
+- `Input` solo admite texto o cifra (`numeric`), sin tipo fecha ni calendario desplegable.
+- `Select` sirve para una lista de opciones, no para moverse por meses.
+- `WeekStrip` solo enseña los siete días de la semana en curso y no se puede elegir en él.
+- `HeatmapYear` y `HeatmapCell` trabajan por semana ISO, no por día, y son de lectura.
+
+Hacer un calendario a mano con `<button>` y estilos propios rompería las reglas del sistema.
+
+Propongo un componente nuevo, `DatePicker` (`<robur-date-picker>`), con la skill `/nuevo-componente`:
+- Props: `label`, `hint`, `error`, `value` (model, fecha ISO), `max` (por defecto hoy, para que solo se puedan elegir días pasados) y `min`.
+- Una rejilla mensual con navegación entre meses, construida con `Icon` (`chevron-right`) y `Button` (`text`). Marca los días con sesión, el día elegido y el día actual.
+- Usa solo tokens existentes (`bg-selected`, `text-on-selected`, `border-control`, `bg-heat-*` para los días con sesión), con zona pulsable de 44 px.
+- Por teclado: flechas para moverse entre días, Re Pág y Av Pág para cambiar de mes y Escape para cerrar.
+- Story `Teclado` e `Interaccion`, y después `/sincronizar-figma`.
+
+Una vez exista, la pantalla sería un `Sheet` o un `FormLayout` con `<robur-date-picker label="Día de la sesión">` y «Guardar sesión» como acción principal.

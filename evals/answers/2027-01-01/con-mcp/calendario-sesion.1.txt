@@ -1,0 +1,19 @@
+Falta una pieza: el sistema no tiene un calendario ni un selector de fecha (DatePicker).
+
+Lo que hay no lo sustituye:
+- WeekStrip solo muestra la semana en curso y no se puede pulsar. Su propio contrato dice que no sirve para semanas pasadas.
+- HeatmapYear y HeatmapCell muestran una celda por semana, no por día. Sirven para leer datos, no para elegir una fecha.
+- Input no tiene un tipo de fecha documentado. Escribir la fecha a mano en un campo de texto sería improvisar un calendario.
+- Chip y Select sirven para pocas opciones o listas, no para elegir un día de un mes.
+
+Propuesta: crear un componente `DatePicker` (`<robur-date-picker>`) con estas características:
+- Rejilla mensual con semana ISO, de lunes a domingo (L, M, X, J, V, S, D).
+- Navegación entre meses.
+- Prop `max` para impedir fechas futuras, de modo que solo se elijan sesiones pasadas.
+- Los días con sesión llevan una marca neutra. Los días sin sesión no llevan aviso ni color de fallo.
+- Va dentro de un Sheet.
+- Usa Button para confirmar, con el texto «Elegir día».
+- Se puede usar con teclado y con lector de pantalla. Cada día dice su fecha completa y si tuvo sesión.
+- Necesita sus tokens, su contrato y su nota en `.changeset/`.
+
+Hasta que exista, no he escrito ningún componente a mano.

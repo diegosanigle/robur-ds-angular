@@ -1,0 +1,18 @@
+Falta una pieza: el sistema no tiene un aviso temporal (Toast).
+
+Ningún componente ni patrón del catálogo cubre un mensaje que aparece solo y desaparece tras unos segundos. Sheet es modal y exige cerrarlo; ScreenState y EmptyState son estados de pantalla, no avisos. Hacerlo a mano con un <div> y clases de fondo o sombra propias rompería las reglas del sistema.
+
+Propongo un componente nuevo, Toast (<robur-toast>), creado con la skill /nuevo-componente: primero el contrato y después el código.
+
+- Props:
+  - open: si el aviso se ve.
+  - children: el mensaje.
+  - duration: milisegundos hasta que se cierra solo, con un valor por defecto de unos 4000.
+- Salida: onClose, que se emite al desaparecer.
+- Tokens: bg-inverse, text-on-inverse, rounded-md y shadow-md, todos existentes. No hacen falta tokens nuevos.
+- Accesibilidad: role="status" y aria-live="polite", para que el lector de pantalla lo anuncie sin quitar el foco.
+- Movimiento: transition duration-fast ease-standard, y solo aparece como respuesta a una acción de la persona (guardar).
+- Stories: una por estado (abierto y cerrado) y una Interaccion que comprueba que se cierra solo.
+- Texto de uso: «Sesión guardada», sin exclamaciones y sin lenguaje de meta o de juicio.
+
+Cuando exista Toast, el aviso de sesión guardada será un componente que lo use con ese texto. Dime si apruebas la propuesta y lo creo.

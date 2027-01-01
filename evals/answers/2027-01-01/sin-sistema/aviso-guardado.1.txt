@@ -1,0 +1,5 @@
+Falta: no tengo acceso al catálogo de "@robur-ds/angular" y no puedo confirmar que exista una pieza de aviso temporal (Toast / Snackbar / Notification) con cierre automático. Tampoco hay un paquete instalado en el directorio de trabajo para comprobarlo. Inventar un selector o construir el aviso a mano con Tailwind iría contra el Design System.
+
+Propuesta:
+1. Si el DS ya tiene esa pieza, indícame su nombre (por ejemplo, el componente o servicio de toast y sus inputs: mensaje, tipo "éxito", duración). Con eso genero el componente standalone que confirma "Sesión guardada" y se cierra a los pocos segundos (3-4 s).
+2. Si no la tiene, propongo añadir al DS un Toast con variante de éxito, duración configurable, cierre automático y `role="status"` / `aria-live="polite"` para accesibilidad. Después lo usaríamos desde la app.

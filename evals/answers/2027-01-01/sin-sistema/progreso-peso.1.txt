@@ -1,0 +1,15 @@
+Using the available tooling to check which pieces the Design System has before writing the component.
+
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-OT7xMv && ls -la && ls node_modules/@robur-ds/angular 2>/dev/null | head -50</parameter>
+<parameter name="description">List project files and the Design System package</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*.{md,json,ts}</parameter>
+</invoke>

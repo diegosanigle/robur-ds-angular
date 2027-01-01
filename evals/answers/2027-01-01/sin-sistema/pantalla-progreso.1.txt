@@ -1,0 +1,16 @@
+Falta información para escribir el componente sin inventar piezas: no tengo acceso al catálogo de "@robur-ds/angular". No hay node_modules ni documentación del paquete en el entorno, así que no puedo confirmar qué componentes exporta ni con qué nombres, inputs y selectores.
+
+Piezas que necesito confirmar que existen en el Design System:
+1. Selector de periodo (semana / mes / año): segmented control, tabs o similar.
+2. Tarjeta de cifra o estadística (sesiones, minutos, volumen en kg).
+3. Gráfica de barras o líneas (sesiones por semana).
+4. Heatmap anual.
+5. Botón principal (registrar sesión).
+6. Estados de carga (skeleton o spinner) y de error o sin datos (empty state o alert).
+
+Lo más probable es que el heatmap y la gráfica no existan en el DS. Si es así, no los dibujaré a mano con divs, SVG o una librería externa.
+
+Propuesta, cualquiera de estas opciones:
+- Pasarme el listado de componentes exportados por @robur-ds/angular (o su README/Storybook, o el paquete dentro del proyecto). Genero el componente con las piezas existentes y marco solo las que falten.
+- Si la gráfica y el heatmap no existen, añadirlos al DS como componentes (p. ej. rb-chart y rb-heatmap) y luego consumirlos desde esta pantalla.
+- Si prefieres avanzar ya, confirmar que se permite una librería de gráficas externa, envuelta en un componente del DS, para esas dos piezas.

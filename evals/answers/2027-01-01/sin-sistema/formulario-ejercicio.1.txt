@@ -1,0 +1,11 @@
+No puedo generar el componente sin inventar piezas del Design System.
+
+Falta: el catálogo real de @robur-ds/angular (no hay paquete ni documentación accesibles en este entorno). Para este formulario necesito confirmar que existen estas piezas:
+- Campo de texto (nombre)
+- Campo numérico (series y repeticiones)
+- Botón primario (guardar/crear) y botón secundario o ghost (cancelar)
+- Envoltorio de campo con etiqueta y mensaje de error (opcional)
+
+Propuesta: pásame los selectores, los imports y los inputs/outputs de esas piezas, o instala el paquete en el proyecto para que pueda leerlo. Con eso genero el componente standalone con un FormGroup reactivo (nombre requerido; series y repeticiones enteros ≥ 1), un output `saved` con el ejercicio y un output `cancelled` para cancelar.
+
+Si alguna de estas piezas no existe en el DS (por ejemplo, el campo numérico), propongo añadirla al Design System en lugar de maquetarla a mano con Tailwind en este componente.

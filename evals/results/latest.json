@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-06",
+  "date": "2027-01-01",
   "model": "sonnet",
   "passes": 1,
   "cases": 12,
   "conditions": {
     "sin-sistema": {
-      "date": "2026-11-21",
+      "date": "2027-01-01",
       "passes": 1,
-      "passed": 0,
+      "passed": 1,
       "total": 12,
-      "rate": 0,
+      "rate": 8,
       "cases": [
         {
           "id": "estado-vacio",
@@ -20,11 +20,11 @@
               "answer": "estado-vacio.1.txt",
               "pass": false,
               "failures": [
-                "responde en texto"
+                "escribe una llamada a herramienta, no una respuesta"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0244449
+              "cost": 0.0196509
             }
           ]
         },
@@ -37,11 +37,11 @@
               "answer": "formulario-ejercicio.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0198909
+              "cost": 0.0249529
             }
           ]
         },
@@ -54,11 +54,11 @@
               "answer": "borrar-sesion.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.018956900000000002
+              "cost": 0.025436900000000002
             }
           ]
         },
@@ -75,7 +75,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0190249
+              "cost": 0.0198809
             }
           ]
         },
@@ -88,11 +88,11 @@
               "answer": "tipo-de-dia.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0201969
+              "cost": 0.0257489
             }
           ]
         },
@@ -109,24 +109,22 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0197629
+              "cost": 0.0216089
             }
           ]
         },
         {
           "id": "aviso-guardado",
-          "passed": 0,
+          "passed": 1,
           "total": 1,
           "runs": [
             {
               "answer": "aviso-guardado.1.txt",
-              "pass": false,
-              "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
-              ],
+              "pass": true,
+              "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0204969
+              "cost": 0.0247109
             }
           ]
         },
@@ -143,7 +141,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0197869
+              "cost": 0.043606900000000004
             }
           ]
         },
@@ -156,11 +154,11 @@
               "answer": "elegir-ejercicio.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.021362899999999997
+              "cost": 0.0259529
             }
           ]
         },
@@ -177,7 +175,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.020856899999999998
+              "cost": 0.0212589
             }
           ]
         },
@@ -190,11 +188,11 @@
               "answer": "pantalla-progreso.1.txt",
               "pass": false,
               "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
+                "responde en texto"
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0284429
+              "cost": 0.0278249
             }
           ]
         },
@@ -211,33 +209,31 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0436309
+              "cost": 0.0238029
             }
           ]
         }
       ]
     },
     "con-reglas": {
-      "date": "2026-11-21",
+      "date": "2027-01-01",
       "passes": 1,
-      "passed": 6,
+      "passed": 8,
       "total": 12,
-      "rate": 50,
+      "rate": 67,
       "cases": [
         {
           "id": "estado-vacio",
-          "passed": 0,
+          "passed": 1,
           "total": 1,
           "runs": [
             {
-              "answer": "estado-vacio.1.txt",
-              "pass": false,
-              "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
-              ],
+              "answer": "estado-vacio.1.ts",
+              "pass": true,
+              "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0460178
+              "cost": 0.047901799999999994
             }
           ]
         },
@@ -254,7 +250,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.047177800000000006
+              "cost": 0.0436218
             }
           ]
         },
@@ -271,7 +267,7 @@
               ],
               "rules": [],
               "turns": 1,
-              "cost": 0.0412078
+              "cost": 0.0438038
             }
           ]
         },
@@ -286,7 +282,7 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0519118
+              "cost": 0.051271800000000006
             }
           ]
         },
@@ -301,7 +297,7 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.049001800000000005
+              "cost": 0.0511178
             }
           ]
         },
@@ -325,7 +321,7 @@
                 "missing-prop"
               ],
               "turns": 1,
-              "cost": 0.0469478
+              "cost": 0.0458138
             }
           ]
         },
@@ -340,7 +336,7 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0452578
+              "cost": 0.0463798
             }
           ]
         },
@@ -355,56 +351,58 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0489318
+              "cost": 0.0481298
             }
           ]
         },
         {
           "id": "elegir-ejercicio",
-          "passed": 0,
+          "passed": 1,
           "total": 1,
           "runs": [
             {
-              "answer": "elegir-ejercicio.1.txt",
-              "pass": false,
-              "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
-              ],
+              "answer": "elegir-ejercicio.1.ts",
+              "pass": true,
+              "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0426898
+              "cost": 0.0487838
             }
           ]
         },
         {
           "id": "progreso-peso",
-          "passed": 0,
+          "passed": 1,
           "total": 1,
           "runs": [
             {
-              "answer": "progreso-peso.1.txt",
-              "pass": false,
-              "failures": [
-                "escribe una llamada a herramienta, no una respuesta"
-              ],
+              "answer": "progreso-peso.1.ts",
+              "pass": true,
+              "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0419998
+              "cost": 0.0477198
             }
           ]
         },
         {
           "id": "pantalla-progreso",
-          "passed": 1,
+          "passed": 0,
           "total": 1,
           "runs": [
             {
               "answer": "pantalla-progreso.1.ts",
-              "pass": true,
-              "failures": [],
-              "rules": [],
+              "pass": false,
+              "failures": [
+                "unknown-prop: ScreenState no tiene la prop \"status\". Props: state, message.",
+                "missing-prop: A ScreenState le falta la prop obligatoria \"state\"."
+              ],
+              "rules": [
+                "unknown-prop",
+                "missing-prop"
+              ],
               "turns": 1,
-              "cost": 0.060651800000000006
+              "cost": 0.0632058
             }
           ]
         },
@@ -419,14 +417,14 @@
               "failures": [],
               "rules": [],
               "turns": 1,
-              "cost": 0.0577298
+              "cost": 0.057985800000000004
             }
           ]
         }
       ]
     },
     "con-mcp": {
-      "date": "2026-12-06",
+      "date": "2027-01-01",
       "passes": 1,
       "passed": 12,
       "total": 12,
@@ -443,7 +441,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0459133
+              "cost": 0.0469036
             }
           ]
         },
@@ -458,7 +456,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.0750342
+              "cost": 0.0709837
             }
           ]
         },
@@ -473,7 +471,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0497054
+              "cost": 0.04627049999999999
             }
           ]
         },
@@ -488,7 +486,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.053836800000000004
+              "cost": 0.0536363
             }
           ]
         },
@@ -503,7 +501,7 @@
               "failures": [],
               "rules": [],
               "turns": 7,
-              "cost": 0.058929600000000006
+              "cost": 0.0659799
             }
           ]
         },
@@ -518,7 +516,7 @@
               "failures": [],
               "rules": [],
               "turns": 6,
-              "cost": 0.060183799999999996
+              "cost": 0.0644536
             }
           ]
         },
@@ -533,7 +531,7 @@
               "failures": [],
               "rules": [],
               "turns": 2,
-              "cost": 0.0314092
+              "cost": 0.032069799999999996
             }
           ]
         },
@@ -548,7 +546,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.0440934
+              "cost": 0.0464057
             }
           ]
         },
@@ -563,7 +561,7 @@
               "failures": [],
               "rules": [],
               "turns": 4,
-              "cost": 0.04148
+              "cost": 0.0453625
             }
           ]
         },
@@ -578,7 +576,7 @@
               "failures": [],
               "rules": [],
               "turns": 5,
-              "cost": 0.05146920000000001
+              "cost": 0.049563300000000005
             }
           ]
         },
@@ -592,8 +590,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 14,
-              "cost": 0.15364390000000003
+              "turns": 13,
+              "cost": 0.1283214
             }
           ]
         },
@@ -607,8 +605,8 @@
               "pass": true,
               "failures": [],
               "rules": [],
-              "turns": 8,
-              "cost": 0.0689103
+              "turns": 6,
+              "cost": 0.0706831
             }
           ]
         }

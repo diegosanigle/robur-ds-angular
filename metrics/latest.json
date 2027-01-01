@@ -24,17 +24,17 @@
     }
   },
   "evals": {
-    "date": "2026-12-06",
+    "date": "2027-01-01",
     "model": "sonnet",
     "sin-sistema": {
-      "passed": 0,
+      "passed": 1,
       "total": 12,
-      "rate": 0
+      "rate": 8
     },
     "con-reglas": {
-      "passed": 6,
+      "passed": 8,
       "total": 12,
-      "rate": 50
+      "rate": 67
     },
     "con-mcp": {
       "passed": 12,

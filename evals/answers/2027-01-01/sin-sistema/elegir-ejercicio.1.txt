@@ -1,0 +1,8 @@
+Falta confirmar/crear una pieza: un selector con búsqueda (combobox/autocomplete) en @robur-ds/angular.
+
+Motivo: elegir entre 40 ejercicios guardados es demasiado para un select nativo o un desplegable simple. Hace falta filtrado por texto, navegación por teclado y accesibilidad (ARIA listbox). No tengo acceso al catálogo de @robur-ds/angular desde aquí, así que no puedo comprobar si ya existe, y no voy a inventar nombres de componentes ni construirlo a mano con Tailwind.
+
+Propuesta:
+1. Si el DS ya tiene un combobox/select con búsqueda, dime su selector y sus inputs/outputs (o dame acceso a la carpeta del paquete) y genero el componente standalone que lo usa, con la lista de ejercicios como input y la selección como output.
+2. Si no existe, añadirlo al DS como `robur-combobox` con: options, value, placeholder, label, searchable, estado vacío ("Sin resultados") y soporte de formularios (ControlValueAccessor). Después creo el campo de ejercicio sobre esa pieza.
+3. Alternativa si 40 opciones se aceptan sin búsqueda: usar el select simple del DS, si lo hay, aunque la usabilidad será peor.

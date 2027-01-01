@@ -1,0 +1,11 @@
+Voy a comprobar qué piezas ofrece el paquete del Design System.
+
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-sO3B98 && ls -la && ls node_modules/@robur-ds/angular 2>/dev/null; cat package.json 2>/dev/null</parameter>
+<parameter name="description">List project root and the @robur-ds/angular package</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+</invoke>

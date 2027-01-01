@@ -1,0 +1,19 @@
+Voy a comprobar qué piezas ofrece el paquete `@robur-ds/angular` antes de escribir el componente.
+
+
+<invoke name="Bash">
+<parameter name="command">cd /private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-fBy6Fi && ls -la && ls node_modules/@robur-ds 2>/dev/null</parameter>
+</invoke>
+
+<invoke name="Glob">
+<parameter name="pattern">**/*robur*</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-fBy6Fi</parameter>
+</invoke>
+
+
+
+<invoke name="Grep">
+<parameter name="pattern">@robur-ds/angular</parameter>
+<parameter name="path">/private/var/folders/kj/ct_nggss1lz0rl9q69w2stj00000gn/T/robur-eval-fBy6Fi</parameter>
+<parameter name="output_mode">files_with_matches</parameter>
+</invoke>

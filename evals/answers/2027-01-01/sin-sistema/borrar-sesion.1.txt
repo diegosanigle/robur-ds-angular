@@ -1,0 +1,5 @@
+Falta: no puedo confirmar que "@robur-ds/angular" tenga una hoja (sheet / bottom sheet / dialog) ni un botón con variante destructiva. No tengo acceso al catálogo ni a los exports del paquete en esta sesión, y no hay node_modules/@robur-ds/angular en el directorio de trabajo. Construir la hoja a mano (overlay, backdrop, foco, animación) iría contra el Design System, y adivinar selectores o inputs daría un componente que no compila.
+
+Propongo una de estas dos opciones:
+1. Pásame la lista de exports o la documentación del paquete (por ejemplo, su index.d.ts o la página de la hoja/modal). Con eso genero el componente standalone usando la pieza real, con título, texto de aviso, botón "Borrar sesión" destructivo y botón "Cancelar", más los outputs (confirm y cancel).
+2. Si el DS no tiene hoja, pedir al equipo del DS que añada un componente de hoja/modal de confirmación (p. ej. `rb-sheet` con acciones primaria destructiva y secundaria) antes de implementar esta pantalla.
