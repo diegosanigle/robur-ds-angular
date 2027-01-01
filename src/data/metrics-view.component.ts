@@ -14,6 +14,26 @@ type App = null | { files: number; filesUsingSystem: number; rawControls: number
   template: `
     <p class="text-sm text-tertiary">Medición del {{ metrics.date }}</p>
     <section [class]="section">
+      <h2 class="text-h3 text-primary">Qué hacer ahora</h2>
+      @if (actions.length) {
+        <ul class="flex flex-col gap-4">
+          @for (item of actions; track item.metric) {
+            <li>
+              <robur-card>
+                <p class="text-title">{{ item.metric }}</p>
+                <p class="text-sm text-secondary">{{ item.reason }}</p>
+                <p class="text-sm text-secondary">
+                  Siguiente paso: <code class="wrap-break-word text-primary">{{ item.action }}</code>
+                </p>
+              </robur-card>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="text-sm text-secondary">Nada: ninguna métrica pide un cambio.</p>
+      }
+    </section>
+    <section [class]="section">
       <h2 class="text-h3 text-primary">Tamaño del sistema</h2>
       <div [class]="grid">
         <robur-stat-card variant="inverse" label="Componentes" [value]="number(metrics.system.components)" />
@@ -108,6 +128,8 @@ export class MetricsViewComponent {
         .map(([name, value]) => ({ name, rate: (value as { rate: number }).rate }))
     : null
   protected readonly app = metrics.app as App
+  // Lo que va mal, con su motivo y su siguiente paso. Lo calcula npm run metrics.
+  protected readonly actions = metrics.actions as { metric: string; reason: string; action: string }[]
 
   protected number(value: number | null | undefined) {
     return value === null || value === undefined ? '—' : value.toLocaleString('es-ES', { useGrouping: true })

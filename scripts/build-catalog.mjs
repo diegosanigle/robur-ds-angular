@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { components, patterns } from './lib/system.mjs'
-import { root, themes } from './lib/tokens.mjs'
+import { motion, root, themes } from './lib/tokens.mjs'
 
 const props = (c) =>
   c.props
@@ -44,7 +44,7 @@ Una prop de tipo función del contrato (\`onChange\`) es una salida: \`(change)\
 
 ## Tokens
 
-Clases de Tailwind disponibles. No existe ninguna otra clase de color, radio, sombra o tamaño de texto.
+Clases de Tailwind disponibles. No existe ninguna otra clase de color, radio, sombra, duración, curva o tamaño de texto.
 
 | Para | Clases |
 |---|---|
@@ -52,6 +52,7 @@ ${Object.entries(groups).map(([group, roles]) => `| ${{ text: 'Texto', bg: 'Fond
 | Estilos de texto | \`text-display\` \`text-h1\` \`text-h2\` \`text-h3\` \`text-title\` \`text-body\` \`text-sm\` \`text-control\` \`text-label\` |
 | Radios | \`rounded-xs\` \`rounded-sm\` \`rounded-md\` \`rounded-lg\` \`rounded-xl\` \`rounded-pill\` |
 | Sombras | \`shadow-sm\` \`shadow-md\` |
+| Movimiento | ${motion.map((m) => `\`${m.class}\``).join(' ')} |
 
 Qué texto puede ir sobre qué fondo: \`tokens/contrast.json\`.
 `

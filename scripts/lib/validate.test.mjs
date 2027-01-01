@@ -94,3 +94,10 @@ test('una etiqueta cualquiera que hace de control da el mismo error que dibujarl
   assert.equal(raw('<div role="group">a</div>'), 0)
   assert.equal(raw('<li (click)="go()">x</li>'), 0)
 })
+
+test('una duración o una curva que no es del sistema se rechaza; los tokens de movimiento, no', () => {
+  const found = (classes) => validate(`<div class="${classes}" />`, data()).filter((i) => i.rule === 'unknown-class')
+  assert.equal(found('transition duration-300').length, 1)
+  assert.equal(found('transition hover:ease-in-out').length, 1)
+  assert.equal(found('transition duration-fast ease-standard').length, 0)
+})

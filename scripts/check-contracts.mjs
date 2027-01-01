@@ -21,6 +21,7 @@ for (const name of Object.keys(typography)) detectors[name] = used(`text-${name.
 for (const name of Object.keys(primitives)) {
   if (name.startsWith('radius.')) detectors[name] = used(`rounded(-[a-z]{1,2})?-${name.slice(7)}`)
   if (name.startsWith('shadow.')) detectors[name] = used(`shadow-${name.slice(7)}`)
+  if (/^(duration|ease)\./.test(name)) detectors[name] = used(name.replace('.', '-'))
 }
 
 const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort())

@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { colorClasses, flatten } from './tokens.mjs'
+import { colorClasses, flatten, motionTokens } from './tokens.mjs'
 import { compare } from './lifecycle.mjs'
 
 const LEVELS = [null, 'patch', 'minor', 'major']
@@ -42,6 +42,7 @@ function build(read, list) {
     if (name.startsWith('radius.')) classes.add(`rounded-${name.slice(7)}`)
     if (name.startsWith('shadow.')) classes.add(`shadow-${name.slice(7)}`)
   }
+  for (const m of motionTokens(primitives)) classes.add(m.class)
   return { version: json('package.json').version, pieces, tokens, classes: [...classes].sort() }
 }
 

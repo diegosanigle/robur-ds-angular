@@ -57,3 +57,17 @@ export function colorClasses(name) {
 }
 
 export const primitiveVariable = (name) => `--${name.split('.').slice(name.startsWith('color.') ? 1 : 0).join('-')}`
+
+/** Tokens de movimiento: la duración y la curva de las transiciones, con su variable y su clase. */
+export const motionTokens = (tokens) =>
+  Object.entries(tokens)
+    .filter(([name]) => /^(duration|ease)\./.test(name))
+    .map(([name, t]) => ({
+      token: name,
+      class: name.replace('.', '-'),
+      // Tailwind crea duration-fast a partir de --transition-duration-fast, y ease-standard a partir de --ease-standard.
+      variable: `--${name.replace('duration.', 'transition-duration-').replace('.', '-')}`,
+      value: Array.isArray(t.value) ? `cubic-bezier(${t.value.join(', ')})` : t.value,
+      description: t.description ?? '',
+    }))
+export const motion = motionTokens(primitives)

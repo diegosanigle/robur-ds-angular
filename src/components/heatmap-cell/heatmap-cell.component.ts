@@ -36,7 +36,7 @@ export class HeatmapCellComponent {
   /** @internal */
   protected readonly classes = computed(() =>
     [
-      'aspect-square min-h-3.5 rounded-xs transition-transform active:scale-95',
+      'aspect-square min-h-3.5 rounded-xs transition-transform duration-fast ease-standard active:scale-95',
       this.rest() ? 'border border-dashed border-control bg-surface' : LEVELS[Math.min(Math.max(Math.round(this.level() ?? this.sessions()), 0), 4)],
       this.current() ? 'outline-2 outline-offset-2 outline-heat-current focus-visible:outline-focus-ring' : '',
     ].join(' '),

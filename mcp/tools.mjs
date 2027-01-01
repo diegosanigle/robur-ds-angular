@@ -68,8 +68,8 @@ export function createServer() {
     'get_tokens',
     {
       title: 'Clases de diseño disponibles',
-      description: 'Las clases de Tailwind que existen en Robur DS, con su uso. No existe ninguna otra clase de color, radio, sombra ni tamaño de texto.',
-      inputSchema: { group: z.enum(['text', 'bg', 'border', 'focus', 'heat', 'data', 'typography', 'radius', 'shadow']).optional().describe('Grupo que interesa. Sin él, se devuelven todos.') },
+      description: 'Las clases de Tailwind que existen en Robur DS, con su uso. No existe ninguna otra clase de color, radio, sombra, duración, curva ni tamaño de texto.',
+      inputSchema: { group: z.enum(['text', 'bg', 'border', 'focus', 'heat', 'data', 'typography', 'radius', 'shadow', 'motion']).optional().describe('Grupo que interesa. Sin él, se devuelven todos.') },
     },
     async ({ group }) => {
       const colors = (g) => data.tokens.filter((t) => t.group === g).map((t) => ({ class: t.classes[0], use: t.description }))
@@ -78,6 +78,7 @@ export function createServer() {
         typography: data.textStyles,
         radius: data.radii,
         shadow: data.shadows,
+        motion: data.motion.map((m) => ({ class: m.class, value: m.value, use: m.description })),
       }
       return text(group ? all[group] : all)
     },

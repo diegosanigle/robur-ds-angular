@@ -5,7 +5,7 @@ import { numberFormatIssues } from './numbers.mjs'
 import { colorHint, pixels, stepHint } from './suggest.mjs'
 
 const RAW = { button: 'Button', input: 'Input o Checkbox', select: 'Select o Chip', textarea: 'Input', dialog: 'Sheet' }
-const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke)-(.+)$/
+const DESIGN = /^(bg|text|border|rounded|shadow|ring|outline|fill|stroke|duration|ease)-(.+)$/
 // Clases que empiezan igual que las de diseño pero son de disposición o de forma, no de aspecto.
 const NEUTRAL = {
   text: /^(left|center|right|justify|wrap|nowrap|balance|pretty|ellipsis|clip)$/,
@@ -17,6 +17,8 @@ const NEUTRAL = {
   outline: /^(\d+|none|hidden|dashed|dotted|offset-\d+)$/,
   fill: /^(none|current)$/,
   stroke: /^(none|current|\d+)$/,
+  duration: /^initial$/,
+  ease: /^initial$/,
 }
 // Atributos que Angular admite en cualquier etiqueta y que no son props de la pieza.
 const STRUCTURAL = /^(#|\*|\[(attr|class|style)\.|\[(class|ngClass|style|ngStyle)\]$)/

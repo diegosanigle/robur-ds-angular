@@ -41,6 +41,8 @@ paths:
   story que lo enseña: `parameters: { states: ['current'] }`. `npm run check` lo comprueba.
 - Antes de programar un comportamiento, usa el que ya da el navegador: `<dialog>`, `<input>`,
   `<button>`, `<nav>`.
+- Lo que se anima lleva `transition duration-fast ease-standard`. Solo responde a una acción de la
+  persona; nada se mueve solo.
 - Zona pulsable de 44 px de alto como mínimo. Todo control tiene un nombre accesible.
 - Si un componente usa otro del sistema, se importa y se declara en `composes`. No se copian estilos.
 - Si cambian las props, hay que llevar el cambio a Figma: skill `/sincronizar-figma`.

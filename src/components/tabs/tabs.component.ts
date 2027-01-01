@@ -21,7 +21,7 @@ let nextId = 0
           [attr.aria-selected]="tab.value === value()"
           [attr.aria-controls]="tab.value === value() ? id + '-panel' : null"
           [tabIndex]="$index === (active() < 0 ? 0 : active()) ? 0 : -1"
-          [class]="'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition active:scale-95 ' + (tab.value === value() ? 'bg-selected text-on-selected' : 'text-tertiary')"
+          [class]="'min-h-11 min-w-0 flex-1 wrap-break-word rounded-pill px-2 py-1 text-control transition duration-fast ease-standard active:scale-95 ' + (tab.value === value() ? 'bg-selected text-on-selected' : 'text-tertiary')"
           (click)="change.emit(tab.value)"
         >
           {{ tab.label }}

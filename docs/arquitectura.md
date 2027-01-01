@@ -43,10 +43,10 @@ src/
   styles/tokens.css      GENERADO desde tokens/
   styles/index.css       estilos base
   index.ts               todo lo que el sistema exporta
-docs/                    auditoría, arquitectura, accesibilidad y catálogo (generado)
+docs/                    auditoría, arquitectura, accesibilidad, correcciones y catálogo (generado)
 site/                    web de documentación (generada con npm run docs)
 .claude/rules/           reglas por zona del repo
-.claude/skills/          procedimientos: nuevo componente, nueva pantalla, sincronizar Figma
+.claude/skills/          procedimientos: nuevo componente, nueva pantalla, sincronizar Figma, no otra vez…
 .storybook/              configuración de Storybook
 .github/workflows/       publicación automática
 ```
@@ -68,6 +68,7 @@ Cada token semántico genera las clases de Tailwind con las que se usa:
 | `color.border.control` | `border-control` |
 | `color.heat.2`, `color.data.1`, `color.focus.ring` | `bg-heat-2`, `text-data-1`, `ring-focus-ring` |
 | `radius.md`, `shadow.sm` | `rounded-md`, `shadow-sm` |
+| `duration.fast`, `ease.standard` | `duration-fast`, `ease-standard` |
 | `text.h1` | `text-h1` (tamaño, peso, interlineado y tracking a la vez) |
 
 Los primitivos (`color.orange.500`) no generan clases: un componente no puede usarlos.
@@ -94,4 +95,6 @@ Los primitivos (`color.orange.500`) no generan clases: un componente no puede us
 | Al cambiar tokens o componentes | `/sincronizar-figma`, que renueva la foto de Figma |
 | Cada semana | `npm run metrics -- <carpeta de la app>` y subir el resultado. Mirar si la deuda de la app baja |
 | Cada mes, o al cambiar contratos, reglas o descripciones del MCP | `npm run evals` y después `npm run metrics` |
+| Cuando corriges a un agente | Una fila en `docs/correcciones.md` |
+| Cada mes | `/no-otra-vez`: las correcciones repetidas pasan a comprobación, regla o skill |
 | Cuando un agente se equivoca de una forma nueva | Un caso nuevo en `evals/cases.json` |

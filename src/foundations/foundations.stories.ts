@@ -130,3 +130,28 @@ export const RadiosYSombras: Story = {
       </ul>`,
   }),
 }
+
+/** Duración y curva de las transiciones. Pasa el ratón por el cuadro para verlas. */
+export const Movimiento: Story = {
+  render: () => ({
+    props: {
+      tokens: primitiveTokens.filter((token) => /^(duration|ease)\./.test(token.name)).map((token) => ({
+        name: token.name.replace('.', '-'),
+        value: Array.isArray(token.value) ? `cubic-bezier(${token.value.join(', ')})` : String(token.value),
+        description: token.description,
+      })),
+    },
+    template: `
+      <div class="flex flex-col gap-6">
+        <span class="block size-20 rounded-md border border-control bg-surface transition duration-fast ease-standard hover:scale-95"></span>
+        <ul class="flex flex-col gap-4">
+          @for (token of tokens; track token.name) {
+          <li>
+            <p class="text-sm font-semibold">{{ token.name }}</p>
+            <p class="text-sm text-tertiary">{{ token.value }} · {{ token.description }}</p>
+          </li>
+          }
+        </ul>
+      </div>`,
+  }),
+}

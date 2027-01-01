@@ -12,7 +12,7 @@ import { IconComponent } from '../icon'
     @if (selectable) {
       <button
         type="button"
-        class="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5 text-left transition active:scale-99"
+        class="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-3.5 text-left transition duration-fast ease-standard active:scale-99"
         (click)="select.emit()"
       >
         <ng-container *ngTemplateOutlet="content" />

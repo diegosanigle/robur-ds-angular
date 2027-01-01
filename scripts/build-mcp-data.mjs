@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { components, patterns } from './lib/system.mjs'
-import { colorClasses, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
+import { colorClasses, motion, primitives, reference, resolve, root, themes, typography } from './lib/tokens.mjs'
 import { contrast } from './check-contrast.mjs'
 
 const SITE = 'https://diegosanigle.github.io/robur-ds-angular'
@@ -65,13 +65,14 @@ const data = {
   textStyles,
   radii,
   shadows,
+  motion,
   // Los pasos en px, para que el validador proponga el más cercano a una medida a mano.
   scale: {
     spacing: parseFloat(primitives['space.unit'].value),
     radii: Object.fromEntries(Object.keys(primitives).filter((n) => n.startsWith('radius.')).map((n) => [`rounded-${n.slice(7)}`, parseFloat(primitives[n].value)])),
   },
   // Todas las clases de diseño que existen. Cualquier otra es un error.
-  classes: [...tokens.flatMap((t) => t.classes), ...textStyles.map((t) => t.class), ...radii, ...shadows],
+  classes: [...tokens.flatMap((t) => t.classes), ...textStyles.map((t) => t.class), ...radii, ...shadows, ...motion.map((m) => m.class)],
   contrast: pairs.map((p) => ({ ...p, light: round(contrast(resolve('light', p.fg), resolve('light', p.bg))), dark: round(contrast(resolve('dark', p.fg), resolve('dark', p.bg))) })),
   rules: bullets('CLAUDE.md', '## Reglas que valen siempre'),
   writing: bullets('.claude/rules/textos.md'),
